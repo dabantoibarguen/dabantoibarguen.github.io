@@ -1,0 +1,42 @@
+export const defaultLang = "en";
+
+export const ui = {
+  // ENGLISH
+  en: {
+    "nav.home": "Home",
+    "nav.about": "About Me",
+    "nav.teaching": "Teaching Experience",
+    "nav.cv": "cv",
+    "nav.projects": "Projects",
+
+    "footer.github": "GitHub",
+    "footer.linkedin": "LinkedIn",
+    "footer.itch": "itch.io",
+    "footer.email": "Email",
+
+    "language.en": "English",
+    "language.es": "Español",
+    "language.switch": "Change language",
+
+    "notFound.title": "Page not found",
+  },
+  // SPANISH
+  es: {
+    "nav.home": "Inicio",
+    "nav.about": "Sobre mí",
+    "nav.teaching": "Experiencia docente",
+    "nav.cv": "cv",
+    "nav.projects": "Proyectos",
+
+    "footer.github": "GitHub",
+    "footer.linkedin": "LinkedIn",
+    "footer.itch": "itch.io",
+    "footer.email": "Correo",
+
+    "language.en": "English",
+    "language.es": "Español",
+    "language.switch": "Cambiar idioma",
+
+    "notFound.title": "Página no encontrada",
+  },
+};

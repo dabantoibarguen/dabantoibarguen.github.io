@@ -1,1 +1,1 @@
-export const navItems = ["home", "about", "teaching", "CV", "projects"];
+export const navItems = ["home", "about", "teaching", "cv", "projects"];
