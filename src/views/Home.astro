@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { t } from "../i18n/utils.js";
+
+// The language comes from the page file that uses this view.
+const { lang } = Astro.props;
+
+// This page's key in routes.js.
+const pageKey = "home";
+---
+
+<BaseLayout lang={lang} pageKey={pageKey}>
+  <div class="container">
+    <h1>{t(lang, `nav.${pageKey}`)}</h1>
+  </div>
+</BaseLayout>

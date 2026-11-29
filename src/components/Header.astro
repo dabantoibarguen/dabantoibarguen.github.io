@@ -18,12 +18,15 @@ const { lang, pageKey } = Astro.props;
         {
           navItems.map((key) => (
             <li>
+                
               <a
                 href={getPath(lang, key)}
-                aria-current={key === pageKey ? "page" : undefined}
-              >
-                {t(lang, `nav.${key}`)}
+                aria-current={key === pageKey ? "page" : undefined}>
+                    
+               <u> {t(lang, `nav.${key}`)} </u>
+           
               </a>
+            
             </li>
           ))
         }

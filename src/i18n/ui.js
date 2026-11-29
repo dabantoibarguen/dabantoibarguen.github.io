@@ -6,7 +6,7 @@ export const ui = {
     "nav.home": "Home",
     "nav.about": "About Me",
     "nav.teaching": "Teaching Experience",
-    "nav.cv": "cv",
+    "nav.CV": "CV",
     "nav.projects": "Projects",
     "nav.label": "Main menu",
 
@@ -26,7 +26,7 @@ export const ui = {
     "nav.home": "Inicio",
     "nav.about": "Sobre mí",
     "nav.teaching": "Experiencia docente",
-    "nav.cv": "cv",
+    "nav.CV": "CV",
     "nav.projects": "Proyectos",
     "nav.label": "Menú principal",
 

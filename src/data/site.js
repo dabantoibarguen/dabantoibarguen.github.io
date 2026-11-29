@@ -1,4 +1,4 @@
 export const site = {
-  initials: "DAI", // shown as the logo in the header
-  fullName: "Diego Abanto Ibarguen", // the monogram's accessible label
+  initials: "D.G. A.I", // shown as the logo in the header
+  fullName: "Diego Gonzalo Abanto Ibarguen", // the monogram's accessible label
 };

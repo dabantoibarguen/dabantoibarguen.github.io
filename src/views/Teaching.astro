@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { t } from "../i18n/utils.js";
+
+const { lang } = Astro.props;
+const pageKey = "teaching";
+---
+
+<BaseLayout lang={lang} pageKey={pageKey}>
+  <div class="container">
+    <h1>{t(lang, `nav.${pageKey}`)}</h1>
+  </div>
+</BaseLayout>
