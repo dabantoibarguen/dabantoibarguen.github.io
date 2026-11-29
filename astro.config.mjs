@@ -8,7 +8,7 @@ export default defineConfig({
     defaultLocale: "en",
     routing: {
       prefixDefaultLocale: true, // Show the /en/ and /es/ prefix
-      redirectToDefaultLocale: true, // Sends to /en/ by default
+      redirectToDefaultLocale: false, // Sends to /en/ by default using my index.astro
     },
   },
 });
