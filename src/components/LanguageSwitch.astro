@@ -1,0 +1,53 @@
+---
+import { languages, getPath, t } from "../i18n/utils.js";
+
+// "lang" is the current language; "pageKey" is the page we are on.
+const { lang, pageKey } = Astro.props;
+
+// Pages without a key (like the 404) send the visitor to each language's home.
+const targetKey = pageKey ?? "home";
+---
+
+<nav class="language-switch" aria-label={t(lang, "language.switch")}>
+  <ul>
+    {
+      languages.map((code) => (
+        <li>
+          {code === lang ? (
+            <span aria-current="true">{code.toUpperCase()}</span>
+          ) : (
+            <a
+              href={getPath(code, targetKey)}
+              lang={code}
+              hreflang={code}
+              aria-label={t(code, `language.${code}`)}
+            >
+              {code.toUpperCase()}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+  li + li {
+    margin-left: var(--space-2);
+    padding-left: var(--space-2);
+    border-left: 1px solid var(--color-border);
+  }
+  [aria-current] {
+    font-weight: 700;
+  }
+  a {
+    text-decoration: none;
+  }
+</style>

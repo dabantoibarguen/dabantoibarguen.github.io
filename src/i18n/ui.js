@@ -8,6 +8,7 @@ export const ui = {
     "nav.teaching": "Teaching Experience",
     "nav.cv": "cv",
     "nav.projects": "Projects",
+    "nav.label": "Main menu",
 
     "footer.github": "GitHub",
     "footer.linkedin": "LinkedIn",
@@ -27,6 +28,7 @@ export const ui = {
     "nav.teaching": "Experiencia docente",
     "nav.cv": "cv",
     "nav.projects": "Proyectos",
+    "nav.label": "Menú principal",
 
     "footer.github": "GitHub",
     "footer.linkedin": "LinkedIn",

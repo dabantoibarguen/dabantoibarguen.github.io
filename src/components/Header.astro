@@ -1,0 +1,75 @@
+---
+import { site } from "../data/site.js";
+import { navItems } from "../data/nav.js";
+import { getPath, t } from "../i18n/utils.js";
+import LanguageSwitch from "./LanguageSwitch.astro";
+
+const { lang, pageKey } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href={getPath(lang, "home")} aria-label={site.fullName}>
+      {site.initials}
+    </a>
+
+    <nav aria-label={t(lang, "nav.label")}>
+      <ul class="menu">
+        {
+          navItems.map((key) => (
+            <li>
+              <a
+                href={getPath(lang, key)}
+                aria-current={key === pageKey ? "page" : undefined}
+              >
+                {t(lang, `nav.${key}`)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <LanguageSwitch lang={lang} pageKey={pageKey} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+  }
+  .logo {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .menu a:hover {
+    color: var(--color-accent);
+  }
+  .menu a[aria-current="page"] {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+</style>
