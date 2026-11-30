@@ -1,0 +1,45 @@
+---
+import { proficiencies } from "../data/home.js";
+import { itemText, t } from "../i18n/utils.js";
+
+const { lang } = Astro.props;
+---
+
+<section class="proficiencies">
+  <h2 class="label">{t(lang, "home.proficiencies")}</h2>
+  <ul class="chips">
+    {proficiencies.map((item) => <li>{itemText(lang, item)}</li>)}
+  </ul>
+</section>
+
+<style>
+  .proficiencies {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+  .label {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+  }
+</style>

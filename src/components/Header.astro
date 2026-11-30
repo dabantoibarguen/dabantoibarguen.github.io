@@ -13,27 +13,26 @@ const { lang, pageKey } = Astro.props;
       {site.initials}
     </a>
 
-    <nav aria-label={t(lang, "nav.label")}>
+    <nav class="menu-nav" aria-label={t(lang, "nav.label")}>
       <ul class="menu">
         {
           navItems.map((key) => (
             <li>
-                
               <a
                 href={getPath(lang, key)}
-                aria-current={key === pageKey ? "page" : undefined}>
-                    
-               <u> {t(lang, `nav.${key}`)} </u>
-           
+                aria-current={key === pageKey ? "page" : undefined}
+              >
+                {t(lang, `nav.${key}`)}
               </a>
-            
             </li>
           ))
         }
       </ul>
     </nav>
 
-    <LanguageSwitch lang={lang} pageKey={pageKey} />
+    <div class="lang">
+      <LanguageSwitch lang={lang} pageKey={pageKey} />
+    </div>
   </div>
 </header>
 
@@ -42,24 +41,35 @@ const { lang, pageKey } = Astro.props;
     border-bottom: 1px solid var(--color-border);
     background: var(--color-surface);
   }
+
+  /* Phones: logo and language on the top row, the menu below. */
   .header-inner {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo lang"
+      "menu menu";
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-3);
     padding-block: var(--space-3);
   }
   .logo {
+    grid-area: logo;
     font-size: var(--text-lg);
     font-weight: 700;
     text-decoration: none;
     color: var(--color-text);
   }
+  .lang {
+    grid-area: lang;
+  }
+  .menu-nav {
+    grid-area: menu;
+  }
   .menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2) var(--space-3);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -74,5 +84,19 @@ const { lang, pageKey } = Astro.props;
   .menu a[aria-current="page"] {
     color: var(--color-accent);
     font-weight: 600;
+  }
+
+  /* Wide screens: everything on one row. */
+  @media (min-width: 48rem) {
+    .header-inner {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "logo menu lang";
+    }
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-4);
+    }
   }
 </style>

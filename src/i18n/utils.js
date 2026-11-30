@@ -31,3 +31,9 @@ export function getPath(lang, pageKey) {
   // An empty name is the language's home page: /en/
   return slug === "" ? `/${lang}/` : `/${lang}/${slug}/`;
 }
+
+// Returns the text of a Proficiencies item for a language:
+// a plain string is returned as written; an object { key } is translated.
+export function itemText(lang, item) {
+  return typeof item === "string" ? item : t(lang, item.key);
+}

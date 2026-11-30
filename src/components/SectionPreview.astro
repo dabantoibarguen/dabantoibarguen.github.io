@@ -1,0 +1,29 @@
+---
+import { getPath, t } from "../i18n/utils.js";
+
+// pageKey is one of the keys in homeSections (teaching, about, cv...).
+const { lang, pageKey } = Astro.props;
+---
+
+<article class="preview">
+  <h2><a href={getPath(lang, pageKey)}>{t(lang, `nav.${pageKey}`)}</a></h2>
+  <p>{t(lang, `home.${pageKey}.summary`)}</p>
+</article>
+
+<style>
+  h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+  }
+  a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--color-accent);
+  }
+  p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

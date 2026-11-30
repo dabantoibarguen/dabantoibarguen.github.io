@@ -28,4 +28,10 @@
   /* Layout */
   --content-width: 64rem;
   --radius: 0.5rem;
+  --radius-pill: 999px; /* fully rounded chips */
+  --measure: 65ch; /* comfortable line length for paragraphs */
+  --card-min-width: 16rem; /* smallest width of a card or column before it wraps */
+
+  /* Breakpoint used by the components: 48rem. A media query cannot read a
+     variable, so the number is written where it is used. */
 }
