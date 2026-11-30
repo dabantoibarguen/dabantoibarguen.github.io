@@ -1,0 +1,78 @@
+---
+import { t } from "../i18n/utils.js";
+
+// cv: one entry from data/cvs.js. frameName: the name of the preview frame.
+const { lang, cv, frameName } = Astro.props;
+
+// "<focus> CV | <LANG>", for example "Teacher CV | EN".
+const label = `${cv.focus} CV | ${cv.lang.toUpperCase()}`;
+const href = `/cv/${cv.file}`;
+---
+
+<div class="row">
+  {/* lang makes screen readers pronounce the label in the CV's language. */}
+  <span class="label" lang={cv.lang}>{label}</span>
+  <div class="actions">
+    {/* "preview" and "open" are shown one at a time; the Cv view decides which. */}
+    <a
+      class="action preview"
+      href={href}
+      target={frameName}
+      aria-label={`${t(lang, "cv.preview")}: ${label}`}
+    >
+      {t(lang, "cv.preview")}
+    </a>
+    <a
+      class="action open"
+      href={href}
+      target="_blank"
+      rel="noopener"
+      aria-label={`${t(lang, "cv.open")}: ${label}`}
+    >
+      {t(lang, "cv.open")}
+    </a>
+    <a
+      class="action"
+      href={href}
+      download
+      aria-label={`${t(lang, "cv.download")}: ${label}`}
+    >
+      {t(lang, "cv.download")}
+    </a>
+  </div>
+</div>
+
+<style>
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .label {
+    font-weight: 600;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    padding-inline: var(--space-3);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .action:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+</style>

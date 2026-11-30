@@ -32,6 +32,8 @@
   --measure: 65ch; /* comfortable line length for paragraphs */
   --card-min-width: 16rem; /* smallest width of a card or column before it wraps */
 
+  --tap-size: 2.75rem; /* minimum height of a tappable button */
+  --panel-height: 70vh; /* height of the CV preview panel */
   /* Breakpoint used by the components: 48rem. A media query cannot read a
      variable, so the number is written where it is used. */
 }

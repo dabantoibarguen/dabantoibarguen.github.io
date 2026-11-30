@@ -1,13 +1,91 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CvRow from "../components/CvRow.astro";
+import { cvs } from "../data/cvs.js";
 import { t } from "../i18n/utils.js";
 
 const { lang } = Astro.props;
 const pageKey = "CV";
+
+// The name the Preview links use to load a PDF into the panel below.
+const frameName = "cv-preview";
+
+// Shown inside the panel until a CV is chosen.
+const emptyMessage = `<p style="font-family: system-ui, sans-serif; margin: 0; padding: 1rem;">${t(lang, "cv.panelEmpty")}</p>`;
 ---
 
 <BaseLayout lang={lang} pageKey={pageKey}>
-  <div class="container">
+  <div class="container page">
     <h1>{t(lang, `nav.${pageKey}`)}</h1>
+
+    <div class="layout">
+      <ul class="list">
+        {
+          cvs.map((cv) => (
+            <li>
+              <CvRow lang={lang} cv={cv} frameName={frameName} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <iframe
+        class="panel"
+        name={frameName}
+        title={t(lang, "cv.panelTitle")}
+        srcdoc={emptyMessage}
+      ></iframe>
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-6);
+  }
+  h1 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-2xl);
+  }
+  .layout {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Phones and touch devices: no panel, and "Open PDF" instead of "Preview". */
+  .panel {
+    display: none;
+  }
+  .layout :global(.preview) {
+    display: none;
+  }
+
+  /* Wide screens with a mouse: list and preview panel side by side. */
+  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      align-items: start;
+    }
+    .panel {
+      display: block;
+      width: 100%;
+      height: var(--panel-height);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+    }
+    .layout :global(.preview) {
+      display: inline-flex;
+    }
+    .layout :global(.open) {
+      display: none;
+    }
+  }
+</style>
