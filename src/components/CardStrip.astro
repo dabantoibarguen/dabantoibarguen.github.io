@@ -1,0 +1,160 @@
+---
+import { t } from "../i18n/utils.js";
+
+// A row of cards that scrolls sideways, snapping one card at a time, with
+// arrows at the sides. How many cards are in view comes from
+// --cards-per-view in tokens.css.
+// label: a name for the row, announced by screen readers.
+const { lang, label } = Astro.props;
+---
+
+<div class="wrap" data-strip>
+  <button
+    type="button"
+    class="arrow prev"
+    hidden
+    aria-label={`${t(lang, "common.previous")}: ${label}`}
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path
+        d="M15 5l-7 7 7 7"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </button>
+
+  <ul class="strip" tabindex="0" aria-label={label}>
+    <slot />
+  </ul>
+
+  <button
+    type="button"
+    class="arrow next"
+    hidden
+    aria-label={`${t(lang, "common.next")}: ${label}`}
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path
+        d="M9 5l7 7-7 7"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .wrap {
+    position: relative;
+  }
+  .strip {
+    display: flex;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  /* Each card's width: the row's width shared between the cards in view. */
+  .strip > :global(li) {
+    display: flex;
+    flex: 0 0
+      calc(
+        (100% - (var(--cards-per-view) - 1) * var(--space-4)) /
+          var(--cards-per-view)
+      );
+    scroll-snap-align: start;
+  }
+
+  .arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap-size);
+    height: var(--tap-size);
+    transform: translateY(-50%);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .arrow:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .prev {
+    left: var(--space-2);
+  }
+  .next {
+    right: var(--space-2);
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function setupStrip(wrap) {
+    const strip = wrap.querySelector(".strip");
+    const prev = wrap.querySelector(".prev");
+    const next = wrap.querySelector(".next");
+
+    // Shows or hides each arrow depending on where the row is scrolled to.
+    // A row whose cards all fit has no arrows.
+    function updateArrows() {
+      const atStart = strip.scrollLeft <= 1;
+      const atEnd =
+        strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1;
+
+      // If the arrow in use is about to hide, keep the keyboard focus on the row.
+      if (
+        (atStart && document.activeElement === prev) ||
+        (atEnd && document.activeElement === next)
+      ) {
+        strip.focus();
+      }
+
+      prev.hidden = atStart;
+      next.hidden = atEnd;
+    }
+
+    // The distance of one card: from the start of one visible card to the next.
+    function stepSize() {
+      const cards = Array.from(strip.children).filter((card) => !card.hidden);
+      return cards.length > 1
+        ? cards[1].offsetLeft - cards[0].offsetLeft
+        : strip.clientWidth;
+    }
+
+    function scrollByCard(direction) {
+      strip.scrollBy({
+        left: direction * stepSize(),
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    }
+
+    prev.addEventListener("click", () => scrollByCard(-1));
+    next.addEventListener("click", () => scrollByCard(1));
+    strip.addEventListener("scroll", updateArrows, { passive: true });
+    new ResizeObserver(updateArrows).observe(strip);
+
+    // A filter changed which cards are visible: go back to the start.
+    wrap.addEventListener("cards-changed", () => {
+      strip.scrollLeft = 0;
+      updateArrows();
+    });
+
+    updateArrows();
+  }
+
+  document.querySelectorAll("[data-strip]").forEach(setupStrip);
+</script>

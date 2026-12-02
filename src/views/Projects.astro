@@ -1,13 +1,75 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ProjectFilters from "../components/ProjectFilters.astro";
 import { t } from "../i18n/utils.js";
+import { sortByPeriod } from "../utils/sort.js";
 
 const { lang } = Astro.props;
 const pageKey = "projects";
+
+// Newest year first; projects of the same year by title.
+const projects = sortByPeriod(await getCollection("projects"), lang);
+
+
+// The tags that at least one project uses.
+const usedTags = [...new Set(projects.flatMap((project) => project.data.tags))];
 ---
 
 <BaseLayout lang={lang} pageKey={pageKey}>
-  <div class="container">
+  <div class="container page">
     <h1>{t(lang, `nav.${pageKey}`)}</h1>
+
+    <ProjectFilters
+      lang={lang}
+      tags={usedTags}
+      list="project-list"
+      empty="project-empty"
+    />
+
+    <ul class="list" id="project-list">
+      {
+        projects.map((project) => (
+          <li
+            data-ai={project.data.ai}
+            data-tags={project.data.tags.join(" ")}
+            data-from={project.data.from}
+            data-to={project.data.to ?? project.data.from}
+          >
+            <ProjectCard lang={lang} project={project} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="empty" id="project-empty" role="status" hidden>
+      {t(lang, "projects.empty")}
+    </p>
   </div>
 </BaseLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--text-2xl);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .empty {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

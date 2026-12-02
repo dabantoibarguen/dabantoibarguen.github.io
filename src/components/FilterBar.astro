@@ -1,0 +1,21 @@
+---
+// The frame of a filter bar. The chips and controls go inside it.
+// Hidden until a script shows it, so without JavaScript it never appears.
+const { label, ...attrs } = Astro.props;
+---
+
+<section class="filters" hidden aria-label={label} {...attrs}>
+  <slot />
+</section>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+</style>

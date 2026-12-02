@@ -1,0 +1,16 @@
+# SAMPLE: delete or replace when you add real entries.
+title:
+  en: Sample mentoring
+  es: Mentoría de ejemplo
+type: mentorship
+subjects: [computer-science, theater] # more than one is allowed
+from: 2024
+
+synopsis:
+  en: A short sentence about the mentoring.
+  es: Una frase corta sobre la mentoría.
+description:
+  en: >
+    A few sentences about the mentoring go here.
+  es: >
+    Aquí van unas frases sobre la mentoría.

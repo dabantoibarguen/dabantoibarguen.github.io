@@ -1,13 +1,102 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import TeachingGroup from "../components/TeachingGroup.astro";
+import TeachingFilters from "../components/TeachingFilters.astro";
+import { teachingTypes } from "../data/teaching.js";
 import { t } from "../i18n/utils.js";
+import { sortByPeriod } from "../utils/sort.js";
 
 const { lang } = Astro.props;
 const pageKey = "teaching";
+
+const entries = sortByPeriod(await getCollection("teaching"), lang);
+
+// The subjects that at least one entry uses.
+const usedSubjects = [...new Set(entries.flatMap((entry) => entry.data.subjects))];
+
+// One group per type, in the order of teachingTypes. Empty groups are left out.
+const groups = teachingTypes
+  .map((type) => ({
+    type,
+    entries: entries.filter((entry) => entry.data.type === type),
+  }))
+  .filter((group) => group.entries.length > 0);
 ---
 
 <BaseLayout lang={lang} pageKey={pageKey}>
-  <div class="container">
+  <!-- Without JavaScript the panels cannot be opened, so they are all shown. -->
+  <noscript slot="head">
+    <style>
+      div[data-panel][hidden] {
+        display: block !important;
+      }
+    </style>
+  </noscript>
+
+  <div class="container page">
     <h1>{t(lang, `nav.${pageKey}`)}</h1>
+
+    <section class="philosophy">
+      <h2>{t(lang, "teaching.philosophy.title")}</h2>
+      <p>{t(lang, "teaching.philosophy")}</p>
+    </section>
+
+    <TeachingFilters
+      lang={lang}
+      subjects={usedSubjects}
+      root="teaching-groups"
+      empty="teaching-empty"
+    />
+
+    <div class="groups" id="teaching-groups">
+      {
+        groups.map((group) => (
+          <TeachingGroup lang={lang} type={group.type} entries={group.entries} />
+        ))
+      }
+    </div>
+
+    <p class="empty" id="teaching-empty" role="status" hidden>
+      {t(lang, "teaching.empty")}
+    </p>
   </div>
 </BaseLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--text-2xl);
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+  .philosophy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: var(--space-3);
+    border-left: 3px solid var(--color-border);
+  }
+  .philosophy p {
+    max-width: var(--measure);
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .empty {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

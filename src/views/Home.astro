@@ -1,16 +1,21 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProficiencyStrip from "../components/ProficiencyStrip.astro";
 import SectionPreview from "../components/SectionPreview.astro";
+import ProjectPreview from "../components/ProjectPreview.astro";
 import { homeSections } from "../data/home.js";
 import { getPath, t } from "../i18n/utils.js";
+import { sortByPeriod } from "../utils/sort.js"
 
 const { lang } = Astro.props;
 const pageKey = "home";
 
-// TEMPORARY: two empty cards until the Projects data exists.
-// Later, featured projects will replace them.
-const placeholderCards = [1, 2];
+// The projects marked "featured: true", newest first.
+const featured = sortByPeriod(
+  await getCollection("projects", ({ data }) => data.featured),
+  lang
+);
 ---
 
 <BaseLayout lang={lang} pageKey={pageKey}>
@@ -24,16 +29,21 @@ const placeholderCards = [1, 2];
 
     <section class="projects">
       <h2>{t(lang, "nav.projects")}</h2>
-      <div class="cards">
-        {
-          placeholderCards.map(() => (
-            <article class="card">
-              <h3>{t(lang, "home.projects.placeholderTitle")}</h3>
-              <p>{t(lang, "home.projects.placeholderText")}</p>
-            </article>
-          ))
-        }
-      </div>
+      {
+        featured.length > 0 && (
+          <ul
+            class="cards"
+            tabindex={featured.length > 2 ? 0 : undefined}
+            aria-label={t(lang, "home.projects.featured")}
+          >
+            {featured.map((project) => (
+              <li>
+                <ProjectPreview lang={lang} project={project} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
       <a href={getPath(lang, "projects")}>{t(lang, "home.projects.link")}</a>
     </section>
 
@@ -64,30 +74,32 @@ const placeholderCards = [1, 2];
     margin: 0 0 var(--space-3);
     font-size: var(--text-xl);
   }
-  .cards,
+
+  /* Featured projects: a row you scroll sideways, snapping one card at a time.
+     One card per view on phones, two on wide screens. */
+  .cards {
+    display: flex;
+    gap: var(--space-4);
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .cards li {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 48rem) {
+    .cards li {
+      flex-basis: calc((100% - var(--space-4)) / 2);
+    }
+  }
+
   .sections {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
     gap: var(--space-4);
-  }
-  .cards {
-    margin-bottom: var(--space-3);
-  }
-  .card {
-    padding: var(--space-3);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-  }
-  .card h3 {
-    margin: 0 0 var(--space-2);
-    font-size: var(--text-lg);
-  }
-  .card p {
-    margin: 0;
-    color: var(--color-text-muted);
-  }
-  .sections {
     padding-top: var(--space-5);
     border-top: 1px solid var(--color-border);
   }

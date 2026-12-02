@@ -1,0 +1,84 @@
+---
+import FilterBar from "./FilterBar.astro";
+import FilterChips from "./FilterChips.astro";
+import { t } from "../i18n/utils.js";
+
+// subjects: the subject keys that at least one entry uses.
+// root / empty: the ids of the container holding the groups and the
+// "no results" message on the page, which the script below needs to find.
+const { lang, subjects, root, empty } = Astro.props;
+---
+
+<FilterBar
+  label={t(lang, "teaching.filters")}
+  data-teaching-filters
+  data-root={root}
+  data-empty={empty}
+>
+  <FilterChips
+    lang={lang}
+    keys={subjects}
+    prefix="subject"
+    filter="subject"
+    label={t(lang, "teaching.filter.subjects")}
+    sort
+  />
+</FilterBar>
+
+<script>
+  import { toggleChip, hasAll } from "../scripts/chips.js";
+
+  const bar = document.querySelector("[data-teaching-filters]");
+
+  if (bar) {
+    const root = document.getElementById(bar.dataset.root);
+    const empty = document.getElementById(bar.dataset.empty);
+    const groups = Array.from(root.querySelectorAll("[data-group]"));
+
+    // The subjects the visitor has switched on right now.
+    const selected = new Set();
+
+    function update() {
+      let visibleGroups = 0;
+
+      for (const group of groups) {
+        // Show only the entries that have every selected subject.
+        let visible = 0;
+        for (const card of group.querySelectorAll("[data-subjects]")) {
+          const subjects = card.dataset.subjects.split(" ").filter(Boolean);
+          const show = hasAll(subjects, selected);
+          card.hidden = !show;
+          if (show) visible++;
+        }
+
+        // The group's Total follows the filter; a group with nothing left hides.
+        group.querySelector("[data-total]").textContent = String(visible);
+        group.hidden = visible === 0;
+        if (visible > 0) visibleGroups++;
+
+        // Tell the row to go back to its start and recheck its arrows.
+        group
+          .querySelector("[data-strip]")
+          .dispatchEvent(new CustomEvent("cards-changed"));
+      }
+
+      empty.hidden = visibleGroups > 0;
+    }
+
+    bar.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-filter]");
+      if (!button) return;
+
+      if (toggleChip(button)) {
+        selected.add(button.dataset.value);
+      } else {
+        selected.delete(button.dataset.value);
+      }
+      update();
+    });
+
+    // Everything is ready: show the bar.
+    bar.hidden = false;
+    update();
+  }
+</script>

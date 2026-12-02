@@ -1,0 +1,154 @@
+---
+import FilterBar from "./FilterBar.astro";
+import FilterChips from "./FilterChips.astro";
+import { aiValues } from "../data/projects.js";
+import { t } from "../i18n/utils.js";
+
+// tags: the tag keys that at least one project uses.
+// list / empty: the ids of the project list and the "no results" message
+// on the page, which the script below needs to find.
+const { lang, tags, list, empty } = Astro.props;
+---
+
+<FilterBar
+  label={t(lang, "projects.filters")}
+  data-project-filters
+  data-list={list}
+  data-empty={empty}
+>
+  <FilterChips
+    lang={lang}
+    keys={aiValues}
+    prefix="ai"
+    filter="ai"
+    label={t(lang, "projects.filter.ai")}
+  />
+  <FilterChips
+    lang={lang}
+    keys={tags}
+    prefix="tag"
+    filter="tag"
+    label={t(lang, "projects.filter.tags")}
+    sort
+  />
+
+  <label class="sort">
+    <span>{t(lang, "projects.sort")}</span>
+    <select data-sort>
+      <option value="desc">{t(lang, "projects.sort.desc")}</option>
+      <option value="asc">{t(lang, "projects.sort.asc")}</option>
+    </select>
+  </label>
+</FilterBar>
+
+<style>
+  .sort {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-left: auto;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .sort select {
+    min-height: var(--tap-size);
+    padding-inline: var(--space-2);
+    font: inherit;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  /* A switched-on AI chip uses the same colors as the project labels. */
+  :global([data-project-filters] .chip[data-value="none"][aria-pressed="true"]) {
+    border-color: var(--color-ai-none-text);
+    background: var(--color-ai-none-bg);
+    color: var(--color-ai-none-text);
+  }
+  :global([data-project-filters] .chip[data-value="assisted"][aria-pressed="true"]) {
+    border-color: var(--color-ai-assisted-text);
+    background: var(--color-ai-assisted-bg);
+    color: var(--color-ai-assisted-text);
+  }
+</style>
+
+<script>
+  import { toggleChip, hasAll } from "../scripts/chips.js";
+
+  const bar = document.querySelector("[data-project-filters]");
+
+  if (bar) {
+    const list = document.getElementById(bar.dataset.list);
+    const empty = document.getElementById(bar.dataset.empty);
+
+    // The project items in their original order, so projects with the same
+    // dates always keep the order the page was built in.
+    const items = Array.from(list.children);
+
+    // What the visitor has chosen right now.
+    const state = { ai: null, tags: new Set(), order: "desc" };
+
+    function update() {
+      // 1. Sort, newest or oldest first.
+      const sorted = [...items].sort((a, b) => {
+        // Same rule as the page: latest year of the period, then start year.
+        const difference =
+          Number(a.dataset.to) - Number(b.dataset.to) ||
+          Number(a.dataset.from) - Number(b.dataset.from);
+        return state.order === "desc" ? -difference : difference;
+      });
+      sorted.forEach((item) => list.appendChild(item));
+
+      // 2. Show only the projects that match every choice.
+      let visible = 0;
+      for (const item of items) {
+        const itemTags = item.dataset.tags.split(" ").filter(Boolean);
+        const matchesAi = state.ai === null || item.dataset.ai === state.ai;
+        const show = matchesAi && hasAll(itemTags, state.tags);
+
+        item.hidden = !show;
+        if (show) visible++;
+      }
+
+      // 3. The "no projects" message appears when nothing is left.
+      empty.hidden = visible > 0;
+    }
+
+    // One listener for all the chips.
+    bar.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-filter]");
+      if (!button) return;
+
+      const { filter, value } = button.dataset;
+
+      // Only one AI chip at a time: switch the others off first.
+      if (filter === "ai") {
+        bar.querySelectorAll('button[data-filter="ai"]').forEach((chip) => {
+          if (chip !== button) chip.setAttribute("aria-pressed", "false");
+        });
+      }
+
+      const turnedOn = toggleChip(button);
+
+      if (filter === "ai") {
+        state.ai = turnedOn ? value : null;
+      } else if (turnedOn) {
+        state.tags.add(value);
+      } else {
+        state.tags.delete(value);
+      }
+
+      update();
+    });
+
+    bar.querySelector("select[data-sort]").addEventListener("change", (event) => {
+      state.order = event.target.value;
+      update();
+    });
+
+    // Everything is ready: show the bar.
+    bar.hidden = false;
+    update();
+  }
+</script>

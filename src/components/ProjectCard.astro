@@ -1,0 +1,241 @@
+---
+import { Image } from "astro:assets";
+import { t } from "../i18n/utils.js";
+import AiLabel from "./AiLabel.astro";
+import { formatPeriod } from "../utils/period.js";
+import ChipList from "./ChipList.astro";
+
+
+// project: one entry from the "projects" collection.
+const { lang, project } = Astro.props;
+const { data } = project;
+
+// The description is one text; a blank line starts a new paragraph.
+const paragraphs = data.description[lang].split(/\n+/).filter(Boolean);
+
+// The collapsed row shows the first image as a small thumbnail.
+const thumb = data.images[0];
+---
+
+<article class="project" id={project.id}>
+  <details>
+    <summary>
+      {
+        thumb && (
+          <span class="thumb collapsed-only">
+            <Image src={thumb.src} alt="" width={160} height={160} />
+          </span>
+        )
+      }
+      <span class="main">
+        <span class="head">
+          <h2 class="title">{data.title[lang]}</h2>
+          <span class="year">{formatPeriod(data.from, data.to)}</span>
+          <AiLabel lang={lang} value={data.ai} />
+        </span>
+        <span class="synopsis collapsed-only">{data.synopsis[lang]}</span>
+        <ChipList lang={lang} keys={data.tags} prefix="tag" />
+      </span>
+      <span class="toggle" aria-hidden="true">
+        <span class="when-closed">{t(lang, "common.expand")}</span>
+        <span class="when-open">{t(lang, "common.collapse")}</span>
+      </span>
+    </summary>
+
+    <div class="full">
+      {
+        data.images.length > 0 && (
+          <ul
+            class="gallery"
+            tabindex={data.images.length > 1 ? 0 : undefined}
+            aria-label={t(lang, "projects.gallery")}
+          >
+            {data.images.map((image) => (
+              <li>
+                <Image src={image.src} alt={image.alt[lang]} width={800} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {paragraphs.map((text) => <p>{text}</p>)}
+    </div>
+  </details>
+
+  {
+    data.link && (
+      <a
+        class="link"
+        href={data.link.url}
+        aria-label={`${t(lang, `link.${data.link.type}`)}: ${data.title[lang]}`}
+      >
+        {t(lang, `link.${data.link.type}`)}
+      </a>
+    )
+  }
+</article>
+
+<style>
+  .project {
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    scroll-margin-top: var(--space-4);
+  }
+
+  /* The clickable row. */
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-height: var(--tap-size);
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .thumb {
+    flex: none;
+    width: var(--thumb-size);
+    height: var(--thumb-size);
+  }
+  .thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .main {
+    flex: 1 1 12rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+  }
+  .title {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+  .year {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .ai {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .ai[data-ai="none"] {
+    background: var(--color-ai-none-bg);
+    color: var(--color-ai-none-text);
+  }
+  .ai[data-ai="assisted"] {
+    background: var(--color-ai-assisted-bg);
+    color: var(--color-ai-assisted-text);
+  }
+  .synopsis {
+    color: var(--color-text-muted);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .tag {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+  }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    min-height: var(--tap-size);
+    padding-inline: var(--space-3);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+  }
+
+  /* Closed shows "Expand" and the short view; open shows "Collapse". */
+  .when-open {
+    display: none;
+  }
+  details[open] .when-closed {
+    display: none;
+  }
+  details[open] .when-open {
+    display: inline;
+  }
+  details[open] .collapsed-only {
+    display: none;
+  }
+
+  /* The expanded part. */
+  .full {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+  .full p {
+    max-width: var(--measure);
+    margin: 0;
+  }
+  details[open] .full {
+    animation: fade-in var(--fade-duration) ease;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details[open] .full {
+      animation: none;
+    }
+  }
+
+  /* Several images: a row you swipe or scroll, snapping one at a time. */
+  .gallery {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .gallery li {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+  .gallery :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    margin-top: var(--space-2);
+  }
+</style>

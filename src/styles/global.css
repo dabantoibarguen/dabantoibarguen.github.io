@@ -55,3 +55,26 @@ img {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+/* Makes the "hidden" attribute always win over other display rules. */
+[hidden] {
+  display: none !important;
+}
+
+/* A short fade used when something opens (a panel, an expanded project). */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fade-in var(--fade-duration) ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}

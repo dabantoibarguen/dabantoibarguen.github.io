@@ -1,0 +1,124 @@
+---
+import CardStrip from "./CardStrip.astro";
+import TeachingCard from "./TeachingCard.astro";
+import TeachingPanel from "./TeachingPanel.astro";
+import { t } from "../i18n/utils.js";
+
+// type: the group's type key. entries: the entries of that type.
+const { lang, type, entries } = Astro.props;
+const heading = t(lang, `teaching.type.${type}`);
+---
+
+<section class="group" data-group>
+  <div class="head">
+    <h2>{heading}</h2>
+    <span class="total">
+      {t(lang, "teaching.total")}: <span data-total>{entries.length}</span>
+    </span>
+  </div>
+
+  <CardStrip lang={lang} label={heading}>
+    {
+      entries.map((entry) => (
+        <li data-subjects={entry.data.subjects.join(" ")}>
+          <TeachingCard lang={lang} entry={entry} />
+        </li>
+      ))
+    }
+  </CardStrip>
+
+  <!-- One panel per entry; at most one is open at a time. -->
+  {entries.map((entry) => <TeachingPanel lang={lang} entry={entry} />)}
+</section>
+
+<style>
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+  .total {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function setupGroup(group) {
+    const buttons = group.querySelectorAll("[data-expand]");
+    const panels = group.querySelectorAll("[data-panel]");
+
+    // Sets a button's state: its label, and the words it shows.
+    function setButton(button, open) {
+      button.dataset.open = String(open);
+      button.setAttribute(
+        "aria-label",
+        open ? button.dataset.collapseLabel : button.dataset.expandLabel
+      );
+    }
+
+    // Closes whatever is open in this group.
+    function closeAll() {
+      panels.forEach((panel) => (panel.hidden = true));
+      buttons.forEach((button) => setButton(button, false));
+      group
+        .querySelectorAll("[data-card]")
+        .forEach((card) => card.removeAttribute("data-selected"));
+    }
+
+    // Opens one entry's panel, closing any other first.
+    function open(button) {
+      closeAll();
+      const id = button.dataset.target;
+      const panel = group.querySelector(`[data-panel="${id}"]`);
+
+      panel.hidden = false;
+      setButton(button, true);
+      group.querySelector(`[data-card="${id}"]`).setAttribute("data-selected", "");
+
+      // Make sure the panel is on screen.
+      panel.scrollIntoView({
+        block: "nearest",
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    }
+
+    group.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-expand]");
+      if (!button) return;
+      if (button.dataset.open === "true") {
+        closeAll();
+      } else {
+        open(button);
+      }
+    });
+
+    // A filter changed which cards are visible: if the open entry is now
+    // hidden, close its panel.
+    group.querySelector("[data-strip]").addEventListener("cards-changed", () => {
+      const openButton = group.querySelector('[data-expand][data-open="true"]');
+      if (openButton && openButton.closest("li").hidden) closeAll();
+    });
+
+    // Everything is ready: hide the panels and show the buttons.
+    closeAll();
+    buttons.forEach((button) => (button.hidden = false));
+  }
+
+  document.querySelectorAll("[data-group]").forEach(setupGroup);
+</script>

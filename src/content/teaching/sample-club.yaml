@@ -1,0 +1,17 @@
+# SAMPLE: delete or replace when you add real entries.
+title:
+  en: Sample club
+  es: Club de ejemplo
+type: extracurricular
+subjects: [other]
+from: 2022
+to: 2025
+
+synopsis:
+  en: A short sentence about the club.
+  es: Una frase corta sobre el club.
+description:
+  en: >
+    A few sentences about the club go here.
+  es: >
+    Aquí van unas frases sobre el club.

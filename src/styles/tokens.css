@@ -25,6 +25,19 @@
   --space-5: 2rem;
   --space-6: 3rem;
 
+  /* Project labels. Placeholder colors: check the contrast when you pick yours. */
+  --color-ai-none-bg: #e3f1e8;
+  --color-ai-none-text: #14532d;
+  --color-ai-assisted-bg: #e8e4f5;
+  --color-ai-assisted-text: #3b2a7a;
+
+  /* How many cards are in view at once in a Teaching Experience group. */
+  --cards-per-view: 1;
+  
+  /* Motion and sizes */
+  --fade-duration: 200ms;
+  --thumb-size: 5rem; /* thumbnail in a collapsed project row */
+
   /* Layout */
   --content-width: 64rem;
   --radius: 0.5rem;
@@ -36,4 +49,11 @@
   --panel-height: 70vh; /* height of the CV preview panel */
   /* Breakpoint used by the components: 48rem. A media query cannot read a
      variable, so the number is written where it is used. */
+}
+
+/* Wide screens show more cards at once. Change the numbers to taste. */
+@media (min-width: 48rem) {
+  :root {
+    --cards-per-view: 3;
+  }
 }

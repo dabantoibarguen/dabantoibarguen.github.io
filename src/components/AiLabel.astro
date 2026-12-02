@@ -1,0 +1,25 @@
+---
+import { t } from "../i18n/utils.js";
+
+// value: "none" or "assisted".
+const { lang, value } = Astro.props;
+---
+
+<span class="ai" data-ai={value}>{t(lang, `ai.${value}`)}</span>
+
+<style>
+  .ai {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .ai[data-ai="none"] {
+    background: var(--color-ai-none-bg);
+    color: var(--color-ai-none-text);
+  }
+  .ai[data-ai="assisted"] {
+    background: var(--color-ai-assisted-bg);
+    color: var(--color-ai-assisted-text);
+  }
+</style>

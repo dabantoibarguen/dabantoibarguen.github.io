@@ -1,0 +1,54 @@
+---
+import { t } from "../i18n/utils.js";
+
+// keys: the values to show as chips. prefix: where their words live in ui.js.
+// filter: the name the scripts use for this group. label: the group's name
+// for screen readers. sort: put the chips in alphabetical order.
+const { lang, keys, prefix, filter, label, sort = false } = Astro.props;
+
+const items = keys.map((key) => ({ key, text: t(lang, `${prefix}.${key}`) }));
+if (sort) items.sort((a, b) => a.text.localeCompare(b.text, lang));
+---
+
+<div class="group" role="group" aria-label={label}>
+  {
+    items.map((item) => (
+      <button
+        type="button"
+        class="chip"
+        data-filter={filter}
+        data-value={item.key}
+        aria-pressed="false"
+      >
+        {item.text}
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .chip {
+    min-height: var(--tap-size);
+    padding-inline: var(--space-3);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--color-accent);
+  }
+  .chip[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+</style>

@@ -1,0 +1,35 @@
+# SAMPLE: delete or replace when you add real entries.
+# The file name is the entry's ID, so name real files after the entry.
+
+title:
+  en: Sample course
+  es: Curso de ejemplo
+type: course # course, mentorship or extracurricular
+subjects: [mathematics] # one or more, from src/data/teaching.js
+from: 2023
+to: 2026 # optional; leave it out for a single year
+
+synopsis:
+  en: One or two sentences that appear on the card.
+  es: Una o dos frases que aparecen en la tarjeta.
+description:
+  en: >
+    A few sentences about the course go here. Leave a blank line to start a
+    new paragraph.
+  es: >
+    Aquí van unas frases sobre el curso. Deja una línea en blanco para
+    empezar un nuevo párrafo.
+
+topics: # optional table
+  - unit:
+      en: Unit 1
+      es: Unidad 1
+    topics:
+      en: Topic A, topic B, topic C
+      es: Tema A, tema B, tema C
+  - unit:
+      en: Unit 2
+      es: Unidad 2
+    topics:
+      en: Topic D, topic E
+      es: Tema D, tema E

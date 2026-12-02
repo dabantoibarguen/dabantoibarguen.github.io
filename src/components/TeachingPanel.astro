@@ -1,0 +1,86 @@
+---
+import { formatPeriod } from "../utils/period.js";
+import { t } from "../i18n/utils.js";
+
+// entry: one entry from the "teaching" collection.
+const { lang, entry } = Astro.props;
+const { data } = entry;
+
+// The description is one text; a blank line starts a new paragraph.
+const paragraphs = data.description[lang].split(/\n+/).filter(Boolean);
+---
+
+<div
+  class="panel fade-in"
+  id={`panel-${entry.id}`}
+  data-panel={entry.id}
+  role="region"
+  aria-label={data.title[lang]}
+  hidden
+>
+  <h3>{data.title[lang]}</h3>
+  <p class="period">{formatPeriod(data.from, data.to)}</p>
+  {paragraphs.map((text) => <p class="text">{text}</p>)}
+
+  {
+    data.topics.length > 0 && (
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t(lang, "teaching.topics.unit")}</th>
+            <th scope="col">{t(lang, "teaching.topics.topics")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.topics.map((row) => (
+            <tr>
+              <th scope="row">{row.unit[lang]}</th>
+              <td>{row.topics[lang]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  }
+</div>
+
+<style>
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  h3 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+  p {
+    margin: 0;
+  }
+  .period {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .text {
+    max-width: var(--measure);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import AiLabel from "./AiLabel.astro";
+import { getPath } from "../i18n/utils.js";
+import { formatPeriod } from "../utils/period.js";
+
+// project: one entry from the "projects" collection.
+const { lang, project } = Astro.props;
+const { data } = project;
+
+// Opens the Projects page at this project (its id is the anchor).
+const href = `${getPath(lang, "projects")}#${project.id}`;
+---
+
+<article class="card">
+  <h3><a href={href}>{data.title[lang]}</a></h3>
+  <p class="meta">
+    <AiLabel lang={lang} value={data.ai} />
+    <span class="year">{formatPeriod(data.from, data.to)}</span>
+  </p>
+  <p class="synopsis">{data.synopsis[lang]}</p>
+</article>
+
+<style>
+  .card {
+    height: 100%;
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+  }
+  a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--color-accent);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin: 0 0 var(--space-2);
+  }
+  .year {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .synopsis {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

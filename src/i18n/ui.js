@@ -25,11 +25,11 @@ export const ui = {
       "Replace this with a short overview of your expertise: three to four sentences.",
     "home.proficiencies": "Proficiencies",
     "home.projects.link": "View all projects",
-    "home.projects.placeholderTitle": "Featured project",
-    "home.projects.placeholderText": "Short synopsis goes here.",
     "home.teaching.summary": "Short summary of your teaching experience.",
     "home.about.summary": "Short summary for the About Me page.",
     "home.CV.summary": "Short summary of your CVs.",
+
+    "home.projects.featured": "Featured Projects",
 
     "proficiency.example": "Translated item",
 
@@ -40,9 +40,68 @@ export const ui = {
     "cv.panelTitle": "CV preview",
     "cv.panelEmpty": "Select a CV to preview it here.",
 
+    // PROJECTS
+    "ai.none": "No AI",
+    "ai.assisted": "AI Assisted",
+
+    "tag.automation": "Automation",
+    "tag.game": "Game",
+    "tag.app": "App",
+    "tag.tool": "Tool",
+    "tag.wip": "WIP",
+    "tag.academic": "Academic",
+
+    "link.github": "GitHub",
+    "link.itch": "itch.io",
+    "link.website": "Website",
+
+    "projects.gallery": "Project images",
+
+    "projects.filters": "Filter projects",
+    "projects.filter.ai": "AI use",
+    "projects.filter.tags": "Tags",
+    "projects.sort": "Sort by",
+    "projects.sort.desc": "Newest",
+    "projects.sort.asc": "Oldest",
+    "projects.empty": "No projects match these filters.",
+
+    // TEACHING
+    "teaching.type.course": "Courses Taught",
+    "teaching.type.mentorship": "Academic Mentorship",
+    "teaching.type.extracurricular": "Extracurriculars",
+
+    "subject.mathematics": "Mathematics",
+    "subject.computer-science": "Computer Science",
+    "subject.theater": "Theater",
+    "subject.other": "Other",
+
+    "teaching.philosophy.title": "Teaching philosophy",
+    "teaching.philosophy":
+      "Replace this with your teaching philosophy: three to seven sentences.",
+    "teaching.filters": "Filter teaching experience",
+    "teaching.filter.subjects": "Subjects",
+    "teaching.total": "Total",
+    "teaching.topics.unit": "Unit",
+    "teaching.topics.topics": "Topics",
+    "teaching.empty": "No entries match these filters.",
+
+
+    // SHARED 
+    "common.previous": "Previous",
+    "common.next": "Next",
+    "common.expand": "Expand",
+    "common.collapse": "Collapse",
+
     // 404
     "notFound.title": "Page not found",
   },
+
+
+
+
+
+
+
   // SPANISH
   es: {
     "nav.home": "Inicio",
@@ -67,11 +126,11 @@ export const ui = {
       "Reemplaza este texto con un breve resumen de tu experiencia: tres o cuatro frases.",
     "home.proficiencies": "Competencias",
     "home.projects.link": "Ver todos los proyectos",
-    "home.projects.placeholderTitle": "Proyecto destacado",
-    "home.projects.placeholderText": "Aquí va una breve sinopsis.",
     "home.teaching.summary": "Breve resumen de tu experiencia docente.",
     "home.about.summary": "Breve resumen de la página Sobre mí.",
     "home.CV.summary": "Breve resumen de tus CV.",
+
+    "home.projects.featured": "Proyectos destacados",
   
     "proficiency.example": "Elemento traducido",
 
@@ -82,6 +141,58 @@ export const ui = {
     "cv.panelTitle": "Vista previa del CV",
     "cv.panelEmpty": "Selecciona un CV para verlo aquí.",
 
+    // PROJECTS
+    "ai.none": "Sin IA",
+    "ai.assisted": "Asistido por IA",
+
+    "tag.automation": "Automatización",
+    "tag.game": "Juego",
+    "tag.app": "App",
+    "tag.tool": "Herramienta",
+    "tag.wip": "En desarrollo",
+    "tag.academic": "Académico",
+
+    "link.github": "GitHub",
+    "link.itch": "itch.io",
+    "link.website": "Sitio web",
+
+    "projects.gallery": "Imágenes del proyecto",
+    
+    "projects.filters": "Filtrar proyectos",
+    "projects.filter.ai": "Uso de IA",
+    "projects.filter.tags": "Etiquetas",
+    "projects.sort": "Ordenar por",
+    "projects.sort.desc": "Más recientes",
+    "projects.sort.asc": "Más antiguos",
+    "projects.empty": "Ningún proyecto coincide con estos filtros.",
+
+    // TEACHING
+
+    "teaching.type.course": "Cursos Dictados",
+    "teaching.type.mentorship": "Mentoría académica",
+    "teaching.type.extracurricular": "Actividades extracurriculares",
+
+    "subject.mathematics": "Matemáticas",
+    "subject.computer-science": "Computación",
+    "subject.theater": "Teatro",
+    "subject.other": "Otro",
+
+    "teaching.philosophy.title": "Filosofía de enseñanza",
+    "teaching.philosophy":
+      "Reemplaza este texto con tu filosofía de enseñanza: de tres a siete frases.",
+    "teaching.filters": "Filtrar experiencia docente",
+    "teaching.filter.subjects": "Materias",
+    "teaching.total": "Total",
+    "teaching.topics.unit": "Unidad",
+    "teaching.topics.topics": "Temas",
+    "teaching.empty": "Ningún elemento coincide con estos filtros.",
+
+    // SHARED 
+    "common.expand": "Expandir",
+    "common.collapse": "Esconder",
+    "common.previous": "Anterior",
+    "common.next": "Siguiente",
+    
     // 404
     "notFound.title": "Página no encontrada",
   },
