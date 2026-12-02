@@ -33,6 +33,9 @@
 
   /* How many cards are in view at once in a Teaching Experience group. */
   --cards-per-view: 1;
+  --featured-per-view: 1; /* Home's featured projects */
+  --gallery-per-view: 1; /* a project's images */
+
   
   /* Motion and sizes */
   --fade-duration: 200ms;
@@ -47,13 +50,16 @@
 
   --tap-size: 2.75rem; /* minimum height of a tappable button */
   --panel-height: 70vh; /* height of the CV preview panel */
-  /* Breakpoint used by the components: 48rem. A media query cannot read a
-     variable, so the number is written where it is used. */
+
+  --text-display: clamp(6rem, 25vw, 14rem); /* the giant 404 */
 }
 
-/* Wide screens show more cards at once. Change the numbers to taste. */
+/* Breakpoint used by the components: 48rem. A media query cannot read a
+     variable, so the number is written where it is used. */
+
 @media (min-width: 48rem) {
   :root {
     --cards-per-view: 3;
+    --featured-per-view: 2;
   }
 }

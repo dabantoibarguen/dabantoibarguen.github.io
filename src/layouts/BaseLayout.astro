@@ -8,7 +8,7 @@ import { t } from "../i18n/utils.js";
 
 // lang: the page's language. pageKey: the page's key from routes.js.
 // title: optional; if missing, the menu label for the page is used.
-const { lang, pageKey, title } = Astro.props;
+const { lang, pageKey, title, noLanguageSwitch = false } = Astro.props;
 const pageTitle = title ?? t(lang, `nav.${pageKey}`);
 ---
 
@@ -20,7 +20,7 @@ const pageTitle = title ?? t(lang, `nav.${pageKey}`);
     <title>{pageTitle} | {site.fullName}</title>
   </head>
   <body>
-    <Header lang={lang} pageKey={pageKey} />
+    <Header lang={lang} pageKey={pageKey} noLanguageSwitch={noLanguageSwitch} />
     <main>
       <slot />
     </main>

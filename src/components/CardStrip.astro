@@ -2,10 +2,11 @@
 import { t } from "../i18n/utils.js";
 
 // A row of cards that scrolls sideways, snapping one card at a time, with
-// arrows at the sides. How many cards are in view comes from
-// --cards-per-view in tokens.css.
+// arrows at the sides.
+// size: how many cards are in view, read from --<size>-per-view in
+// tokens.css ("cards", "featured" or "gallery").
 // label: a name for the row, announced by screen readers.
-const { lang, label } = Astro.props;
+const { lang, label, size = "cards" } = Astro.props;
 ---
 
 <div class="wrap" data-strip>
@@ -26,7 +27,12 @@ const { lang, label } = Astro.props;
     </svg>
   </button>
 
-  <ul class="strip" tabindex="0" aria-label={label}>
+  <ul
+    class="strip"
+    tabindex="0"
+    style={`--per-view: var(--${size}-per-view)`}
+    aria-label={label}
+  >
     <slot />
   </ul>
 
@@ -66,8 +72,7 @@ const { lang, label } = Astro.props;
     display: flex;
     flex: 0 0
       calc(
-        (100% - (var(--cards-per-view) - 1) * var(--space-4)) /
-          var(--cards-per-view)
+        (100% - (var(--per-view) - 1) * var(--space-4)) / var(--per-view)
       );
     scroll-snap-align: start;
   }
@@ -109,8 +114,15 @@ const { lang, label } = Astro.props;
     const next = wrap.querySelector(".next");
 
     // Shows or hides each arrow depending on where the row is scrolled to.
-    // A row whose cards all fit has no arrows.
+    // A row whose cards all fit has no arrows and is not a tab stop.
     function updateArrows() {
+      const scrollable = strip.scrollWidth > strip.clientWidth + 1;
+      if (scrollable) {
+        strip.setAttribute("tabindex", "0");
+      } else {
+        strip.removeAttribute("tabindex");
+      }
+
       const atStart = strip.scrollLeft <= 1;
       const atEnd =
         strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1;

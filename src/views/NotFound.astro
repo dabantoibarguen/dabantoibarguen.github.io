@@ -1,12 +1,69 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { t } from "../i18n/utils.js";
+import { getPath, t } from "../i18n/utils.js";
 
+// This page is the same for every language: GitHub Pages serves one 404 page
+// for the whole site, so it cannot know which language the visitor was using.
 const { lang } = Astro.props;
+
+const title = `404 | ${t("en", "notFound.title")} / ${t("es", "notFound.title")}`;
 ---
 
-<BaseLayout lang={lang} title={t(lang, "notFound.title")}>
-  <div class="container">
-    <h1>{t(lang, "notFound.title")}</h1>
+<BaseLayout lang={lang} title={title} noLanguageSwitch>
+  <div class="center">
+    <h1>
+      <span class="label">ERROR</span>
+      <span class="code">404</span>
+      <span class="visually-hidden">
+        <span lang="en">{t("en", "notFound.title")}.</span>
+        <span lang="es">{t("es", "notFound.title")}.</span>
+      </span>
+    </h1>
+
+    <p class="links">
+      <a href={getPath("en", "home")} lang="en">{t("en", "nav.home")}</a>
+      <span aria-hidden="true">/</span>
+      <a href={getPath("es", "home")} lang="es">{t("es", "nav.home")}</a>
+    </p>
   </div>
 </BaseLayout>
+
+<style>
+  /* Let the page's content area stretch, so the message can be centered in it. */
+  :global(main) {
+    display: flex;
+    flex-direction: column;
+  }
+  .center {
+    flex: 1;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-3);
+    text-align: center;
+  }
+  h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    line-height: 1;
+  }
+  .label {
+    font-size: var(--text-lg);
+    letter-spacing: 0.2em;
+    color: var(--color-text-muted);
+  }
+  .code {
+    font-size: var(--text-display);
+    font-weight: 700;
+  }
+  .links {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+</style>

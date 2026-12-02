@@ -1,6 +1,7 @@
 ---
 import { footerLinks } from "../data/footer-links.js";
 import { t } from "../i18n/utils.js";
+import { linkAttrs } from "../utils/links.js";
 
 const { lang } = Astro.props;
 ---
@@ -8,12 +9,20 @@ const { lang } = Astro.props;
 <footer class="site-footer">
   <div class="container">
     <ul class="links">
-      {
-        footerLinks.map((link) => (
-          <li>
-            <a href={link.url}>{t(lang, `footer.${link.key}`)}</a>
-          </li>
-        ))
+          {
+        footerLinks.map((link) => {
+          const label = t(lang, `footer.${link.key}`);
+          return (
+            <li>
+              <a
+                href={link.url}
+                {...linkAttrs(link.url, label, t(lang, "common.newTab"))}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })
       }
     </ul>
   </div>

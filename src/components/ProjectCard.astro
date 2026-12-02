@@ -4,6 +4,8 @@ import { t } from "../i18n/utils.js";
 import AiLabel from "./AiLabel.astro";
 import { formatPeriod } from "../utils/period.js";
 import ChipList from "./ChipList.astro";
+import { linkAttrs } from "../utils/links.js";
+import CardStrip from "./CardStrip.astro";
 
 
 // project: one entry from the "projects" collection.
@@ -17,7 +19,7 @@ const paragraphs = data.description[lang].split(/\n+/).filter(Boolean);
 const thumb = data.images[0];
 ---
 
-<article class="project" id={project.id}>
+<article class="project" id={project.id} data-project={project.id}>
   <details>
     <summary>
       {
@@ -45,17 +47,17 @@ const thumb = data.images[0];
     <div class="full">
       {
         data.images.length > 0 && (
-          <ul
-            class="gallery"
-            tabindex={data.images.length > 1 ? 0 : undefined}
-            aria-label={t(lang, "projects.gallery")}
+          <CardStrip
+            lang={lang}
+            label={`${t(lang, "projects.gallery")}: ${data.title[lang]}`}
+            size="gallery"
           >
             {data.images.map((image) => (
               <li>
                 <Image src={image.src} alt={image.alt[lang]} width={800} />
               </li>
             ))}
-          </ul>
+          </CardStrip>
         )
       }
       {paragraphs.map((text) => <p>{text}</p>)}
@@ -67,7 +69,11 @@ const thumb = data.images[0];
       <a
         class="link"
         href={data.link.url}
-        aria-label={`${t(lang, `link.${data.link.type}`)}: ${data.title[lang]}`}
+        {...linkAttrs(
+          data.link.url,
+          `${t(lang, `link.${data.link.type}`)}: ${data.title[lang]}`,
+          t(lang, "common.newTab")
+        )}
       >
         {t(lang, `link.${data.link.type}`)}
       </a>
@@ -211,26 +217,12 @@ const thumb = data.images[0];
     }
   }
 
-  /* Several images: a row you swipe or scroll, snapping one at a time. */
-  .gallery {
-    display: flex;
-    gap: var(--space-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-  .gallery li {
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-  }
-  .gallery :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius);
-  }
+.full :global(img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
 
   .link {
     display: inline-flex;
@@ -239,3 +231,22 @@ const thumb = data.images[0];
     margin-top: var(--space-2);
   }
 </style>
+
+<script>
+  // A link to a project (/en/projects/#my-project) opens that project expanded.
+  function openFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+
+    const card = document.querySelector(`[data-project="${CSS.escape(id)}"]`);
+    const details = card?.querySelector("details");
+    if (!details) return;
+
+    details.open = true;
+    // The browser already scrolled to the card before it grew: line it up again.
+    card.scrollIntoView({ block: "start" });
+  }
+
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+</script>

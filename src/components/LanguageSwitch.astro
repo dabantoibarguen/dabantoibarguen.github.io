@@ -2,18 +2,25 @@
 import { languages, getPath, t } from "../i18n/utils.js";
 
 // "lang" is the current language; "pageKey" is the page we are on.
-const { lang, pageKey } = Astro.props;
+// disabled: show the codes as plain text that does nothing (used by the 404).
+const { lang, pageKey, disabled = false } = Astro.props;
 
 // Pages without a key (like the 404) send the visitor to each language's home.
 const targetKey = pageKey ?? "home";
 ---
 
-<nav class="language-switch" aria-label={t(lang, "language.switch")}>
+<nav
+  class="language-switch"
+  aria-label={t(lang, "language.switch")}
+  aria-hidden={disabled ? "true" : undefined}
+>
   <ul>
     {
       languages.map((code) => (
         <li>
-          {code === lang ? (
+          {disabled ? (
+            <span class="off">{code.toUpperCase()}</span>
+          ) : code === lang ? (
             <span aria-current="true">{code.toUpperCase()}</span>
           ) : (
             <a
@@ -49,5 +56,8 @@ const targetKey = pageKey ?? "home";
   }
   a {
     text-decoration: none;
+  }
+  .off {
+    color: var(--color-text-muted);
   }
 </style>

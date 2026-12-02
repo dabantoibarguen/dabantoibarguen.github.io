@@ -4,9 +4,9 @@ import { navItems } from "../data/nav.js";
 import { getPath, t } from "../i18n/utils.js";
 import LanguageSwitch from "./LanguageSwitch.astro";
 
-const { lang, pageKey } = Astro.props;
+const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
 ---
-
+<br>
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href={getPath(lang, "home")} aria-label={site.fullName}>
@@ -31,7 +31,7 @@ const { lang, pageKey } = Astro.props;
     </nav>
 
     <div class="lang">
-      <LanguageSwitch lang={lang} pageKey={pageKey} />
+      <LanguageSwitch lang={lang} pageKey={pageKey} disabled={noLanguageSwitch} />
     </div>
   </div>
 </header>
@@ -40,6 +40,9 @@ const { lang, pageKey } = Astro.props;
   .site-header {
     border-bottom: 1px solid var(--color-border);
     background: var(--color-surface);
+    /*position: fixed;
+    width: 100%;
+    z-index: 99;*/
   }
 
   /* Phones: logo and language on the top row, the menu below. */

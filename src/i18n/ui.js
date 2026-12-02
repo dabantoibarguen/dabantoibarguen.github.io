@@ -92,8 +92,10 @@ export const ui = {
     "common.expand": "Expand",
     "common.collapse": "Collapse",
 
+    "common.newTab": "opens in a new tab",  
+
     // 404
-    "notFound.title": "Page not found",
+    "notFound.title": "Not found",
   },
 
 
@@ -193,7 +195,8 @@ export const ui = {
     "common.previous": "Anterior",
     "common.next": "Siguiente",
     
+    "common.newTab": "se abre en una pestaña nueva",
     // 404
-    "notFound.title": "Página no encontrada",
+    "notFound.title": "No encontrada",
   },
 };

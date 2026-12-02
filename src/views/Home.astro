@@ -7,6 +7,7 @@ import ProjectPreview from "../components/ProjectPreview.astro";
 import { homeSections } from "../data/home.js";
 import { getPath, t } from "../i18n/utils.js";
 import { sortByPeriod } from "../utils/sort.js"
+import CardStrip from "../components/CardStrip.astro";
 
 const { lang } = Astro.props;
 const pageKey = "home";
@@ -31,20 +32,22 @@ const featured = sortByPeriod(
       <h2>{t(lang, "nav.projects")}</h2>
       {
         featured.length > 0 && (
-          <ul
-            class="cards"
-            tabindex={featured.length > 2 ? 0 : undefined}
-            aria-label={t(lang, "home.projects.featured")}
+          <CardStrip
+            lang={lang}
+            label={t(lang, "home.projects.featured")}
+            size="featured"
           >
             {featured.map((project) => (
               <li>
                 <ProjectPreview lang={lang} project={project} />
               </li>
             ))}
-          </ul>
+          </CardStrip>
         )
       }
-      <a href={getPath(lang, "projects")}>{t(lang, "home.projects.link")}</a>
+      <a class="all" href={getPath(lang, "projects")}>
+        {t(lang, "home.projects.link")}
+      </a>
     </section>
 
     <section class="sections">
@@ -77,23 +80,9 @@ const featured = sortByPeriod(
 
   /* Featured projects: a row you scroll sideways, snapping one card at a time.
      One card per view on phones, two on wide screens. */
-  .cards {
-    display: flex;
-    gap: var(--space-4);
-    margin: 0 0 var(--space-3);
-    padding: 0;
-    list-style: none;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-  .cards li {
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-  }
-  @media (min-width: 48rem) {
-    .cards li {
-      flex-basis: calc((100% - var(--space-4)) / 2);
-    }
+  .all {
+    display: inline-block;
+    margin-top: var(--space-3);
   }
 
   .sections {
