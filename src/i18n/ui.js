@@ -94,6 +94,10 @@ export const ui = {
 
     "common.newTab": "opens in a new tab",  
 
+    // DARK MODE
+    "theme.toDark": "Switch to dark mode",
+    "theme.toLight": "Switch to light mode",
+
     // 404
     "notFound.title": "Not found",
   },
@@ -196,6 +200,12 @@ export const ui = {
     "common.next": "Siguiente",
     
     "common.newTab": "se abre en una pestaña nueva",
+
+
+    // DARK MODE
+    "theme.toDark": "Cambiar a modo oscuro",
+    "theme.toLight": "Cambiar a modo claro",
+
     // 404
     "notFound.title": "No encontrada",
   },

@@ -1,0 +1,112 @@
+---
+import { t } from "../i18n/utils.js";
+
+const { lang } = Astro.props;
+---
+
+<!-- Hidden until the script below runs: without JavaScript it cannot work. -->
+<button
+  type="button"
+  class="toggle"
+  hidden
+  data-theme-toggle
+  data-to-dark={t(lang, "theme.toDark")}
+  data-to-light={t(lang, "theme.toLight")}
+>
+  <svg
+    class="moon"
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+  <svg
+    class="sun"
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path
+      d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+    ></path>
+  </svg>
+</button>
+
+<style>
+  .toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap-size);
+    height: var(--tap-size);
+    padding: 0;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .toggle:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  /* In dark mode the button shows a sun (go light); in light mode, a moon. */
+  .toggle[data-mode="dark"] .moon {
+    display: none;
+  }
+  .toggle[data-mode="light"] .sun {
+    display: none;
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+  // The theme on screen: the visitor's choice if there is one, else the system's.
+  function currentTheme() {
+    return root.dataset.theme ?? (media.matches ? "dark" : "light");
+  }
+
+  // Updates the icon and the accessible name of every toggle on the page.
+  function update() {
+    const mode = currentTheme();
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.dataset.mode = mode;
+      button.setAttribute(
+        "aria-label",
+        mode === "dark" ? button.dataset.toLight : button.dataset.toDark
+      );
+    });
+  }
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("portfolio-theme", next);
+      } catch (error) {}
+      update();
+    });
+    button.hidden = false;
+  });
+
+  // Until the visitor chooses, the icon follows the system if it changes.
+  media.addEventListener("change", update);
+  update();
+</script>

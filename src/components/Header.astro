@@ -3,10 +3,10 @@ import { site } from "../data/site.js";
 import { navItems } from "../data/nav.js";
 import { getPath, t } from "../i18n/utils.js";
 import LanguageSwitch from "./LanguageSwitch.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 
 const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
 ---
-<br>
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href={getPath(lang, "home")} aria-label={site.fullName}>
@@ -32,6 +32,7 @@ const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
 
     <div class="lang">
       <LanguageSwitch lang={lang} pageKey={pageKey} disabled={noLanguageSwitch} />
+      <ThemeToggle lang={lang} />
     </div>
   </div>
 </header>
@@ -65,7 +66,12 @@ const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
   }
   .lang {
     grid-area: lang;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
   }
+
+
   .menu-nav {
     grid-area: menu;
   }

@@ -1,11 +1,20 @@
 :root {
-  /* Colors */
-  --color-bg: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-text: #1a1a1a;
-  --color-text-muted: #5c5c5c;
-  --color-border: #d4d4d4;
-  --color-accent: #2f5bea; /* links and the current menu item */
+  /* The page follows the visitor's system setting; the toggle can override it. */
+  color-scheme: light dark;
+
+  /* Colors: light-dark(<light value>, <dark value>) */
+  --color-bg: light-dark(#f5f7ff, #0a102b);
+  --color-surface: light-dark(#e8ecfb, #131b42);
+  --color-text: light-dark(#141c3e, #e8ecff);
+  --color-text-muted: light-dark(#505d88, #9facdf);
+  --color-border: light-dark(#d0d8f0, #283366);
+  --color-accent: light-dark(#5340d6, #9a8dff); /* links, chips, buttons */
+
+  /* Project labels */
+  --color-ai-none-bg: light-dark(#fdecc8, #4a3510);
+  --color-ai-none-text: light-dark(#6b4600, #f5d79a);
+  --color-ai-assisted-bg: light-dark(#d3f1f7, #0d3a47);
+  --color-ai-assisted-text: light-dark(#0b4f5e, #a6ecf8);
 
   /* Typography */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -24,12 +33,6 @@
   --space-4: 1.5rem;
   --space-5: 2rem;
   --space-6: 3rem;
-
-  /* Project labels. Placeholder colors: check the contrast when you pick yours. */
-  --color-ai-none-bg: #e3f1e8;
-  --color-ai-none-text: #14532d;
-  --color-ai-assisted-bg: #e8e4f5;
-  --color-ai-assisted-text: #3b2a7a;
 
   /* How many cards are in view at once in a Teaching Experience group. */
   --cards-per-view: 1;
@@ -52,6 +55,13 @@
   --panel-height: 70vh; /* height of the CV preview panel */
 
   --text-display: clamp(6rem, 25vw, 14rem); /* the giant 404 */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 /* Breakpoint used by the components: 48rem. A media query cannot read a
