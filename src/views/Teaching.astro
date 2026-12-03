@@ -38,7 +38,6 @@ const groups = teachingTypes
     <h1>{t(lang, `nav.${pageKey}`)}</h1>
 
     <section class="philosophy">
-      <h2>{t(lang, "teaching.philosophy.title")}</h2>
       <p>{t(lang, "teaching.philosophy")}</p>
     </section>
 
@@ -81,14 +80,12 @@ const groups = teachingTypes
   .philosophy {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
-    padding-left: var(--space-3);
-    border-left: 3px solid var(--color-border);
   }
   .philosophy p {
     max-width: var(--measure);
     margin: 0;
     color: var(--color-text-muted);
+    font-size: var(--text-lg);
   }
   .groups {
     display: flex;

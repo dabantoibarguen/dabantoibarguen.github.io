@@ -20,14 +20,14 @@ export const ui = {
     "language.switch": "Change language",
 
     // HOME PAGE
-    "home.headline": "Headline: overview of my expertise",
+    "home.headline": "Who am I",
     "home.overview":
-      "Replace this with a short overview of your expertise: three to four sentences.",
+      "Bilingual computer science and mathematics teacher. Double major in CS and Theater, aspiring game developer and fan of fantastic stories.",
     "home.proficiencies": "Proficiencies",
     "home.projects.link": "View all projects",
-    "home.teaching.summary": "Short summary of your teaching experience.",
-    "home.about.summary": "Short summary for the About Me page.",
-    "home.CV.summary": "Short summary of your CVs.",
+    "home.teaching.summary": "3 years of High School STEM teaching. Taught Geometry, Alg 2, Precalc and Web Dev. Stage manager, mentored CS students, advised the AI club",
+    "home.about.summary": "Born and raised in Peru, studied in New York, worked in Connecticut. Recently returned to Lima. No longer a forever DM (D&D)",
+    "home.CV.summary": "English & Spanish CVs as a teacher or programmer.",
 
     "home.projects.featured": "Featured Projects",
 
@@ -77,7 +77,7 @@ export const ui = {
 
     "teaching.philosophy.title": "Teaching philosophy",
     "teaching.philosophy":
-      "Replace this with your teaching philosophy: three to seven sentences.",
+      "Raise the bar and students will rise up to the challenge. Understanding over memorization, ask 'why' as part of the 'how'. Encourage curiosity, embrace mistakes as part of the process",
     "teaching.filters": "Filter teaching experience",
     "teaching.filter.subjects": "Subjects",
     "teaching.total": "Total",
@@ -127,14 +127,14 @@ export const ui = {
     "language.switch": "Cambiar idioma",
 
     // HOME PAGE
-    "home.headline": "Titular: resumen de mi experiencia",
+    "home.headline": "Quién soy",
     "home.overview":
-      "Reemplaza este texto con un breve resumen de tu experiencia: tres o cuatro frases.",
+      "Profesor bilingüe de matemáticas y ciencias de la computación. Título en CS y Teatro, con pasión por el desarrollo de video juegos y el genero de fantasía.",
     "home.proficiencies": "Competencias",
     "home.projects.link": "Ver todos los proyectos",
-    "home.teaching.summary": "Breve resumen de tu experiencia docente.",
-    "home.about.summary": "Breve resumen de la página Sobre mí.",
-    "home.CV.summary": "Breve resumen de tus CV.",
+    "home.teaching.summary": "Profesor de secundaria en STEM por 3 años (Geometría, Alg 2, Precalculo, Desarrollo Web). Apoyo en obras teatrales, el club de IA y a alumnos de CS.",
+    "home.about.summary": "Crecí en Peru, estudié en Nueva York, trabajé en Connecticut. De vuelta en mi país. Fan de calabozos y dragones.",
+    "home.CV.summary": "CV en español e inglés como docente o programador.",
 
     "home.projects.featured": "Proyectos destacados",
   
@@ -185,7 +185,7 @@ export const ui = {
 
     "teaching.philosophy.title": "Filosofía de enseñanza",
     "teaching.philosophy":
-      "Reemplaza este texto con tu filosofía de enseñanza: de tres a siete frases.",
+      "Estandares altos para que los alumnos puedan superarlos. Priorizar la comprensión sobre memorización. Fomentar la curiosidad y aceptar que los errores son parte del proceso",
     "teaching.filters": "Filtrar experiencia docente",
     "teaching.filter.subjects": "Materias",
     "teaching.total": "Total",

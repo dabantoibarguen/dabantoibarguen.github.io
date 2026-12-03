@@ -48,7 +48,7 @@
   --content-width: 64rem;
   --radius: 0.5rem;
   --radius-pill: 999px; /* fully rounded chips */
-  --measure: 65ch; /* comfortable line length for paragraphs */
+  --measure: 70ch; /* comfortable line length for paragraphs */
   --card-min-width: 16rem; /* smallest width of a card or column before it wraps */
 
   --tap-size: 2.75rem; /* minimum height of a tappable button */
