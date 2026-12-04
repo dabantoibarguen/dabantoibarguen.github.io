@@ -1,0 +1,42 @@
+# SAMPLE: delete when you add real projects.
+title:
+  en: Web Portfolio
+  es: Portafolio Web
+synopsis:
+  en: The site you are currently seeing.
+  es: La página que estás visitando.
+description:
+  en: >
+    Personal portfolio website, deployed on Github Pages as a proof of concept. Built with Astro, used to learn the framework.
+
+    *How AI was used*: Claude free version project. Instructions provided at the start and referenced throughout
+    
+    In order, I want to:
+    - Learn best practices to do AI assisted web development
+    - Prototype a portfolio website to showcase my personal projects (split between AI assisted and no AI usage)
+    - Pick the best framework for a lightweight yet scalable and visually appealing site of this nature
+    - Publish this site on Github pages until I find my own hosting service
+
+
+    Instructions:
+    - Ask clarifying questions before generating or changing any code; never assume.
+    - Generate structure and scaffolding only. Leave content, copy, and visual styling to me.
+    - Don't duplicate logic. Content lives in data files, styles in tokens, and layout in reusable components.
+    - Keep logic out of .astro files: they only arrange components and data.
+    - Put helpers (sorting, filtering, translation lookups) in plain TypeScript/JavaScript modules.
+    - Ask before generating or changing any code. Never assume.
+    - Follow the project brief; flag anything that conflicts with it.
+    - Treat "Open" items in the brief as unresolved. Reconfirm when relevant
+    project with learning as a goal. 
+
+    Brief is still a WIP as the website continues to be updated. Will share it here when complete.
+  es: >
+    Página web como portafolio profesional. Construida con Astro (aún aprendiendo) y desplegada con Github Pages como prueba de concepto.
+  
+    *Cómo se utilizó la IA*: Proyecto con Claude gratis, solo con el chat. Las instrucciones están en la versión de inglés. Compartiré la traducción y el brief cuando el proyecto culmine.
+
+ai: assisted
+tags: [app, wip] # ["automation", "game", "app", "tool", "wip", "academic", "api"];
+from: 2026
+featured: false
+images: []
