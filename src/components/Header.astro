@@ -4,6 +4,7 @@ import { navItems } from "../data/nav.js";
 import { getPath, t } from "../i18n/utils.js";
 import LanguageSwitch from "./LanguageSwitch.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+import HeaderLock from "./HeaderLock.astro";
 
 const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
 ---
@@ -33,6 +34,7 @@ const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
     <div class="lang">
       <LanguageSwitch lang={lang} pageKey={pageKey} disabled={noLanguageSwitch} />
       <ThemeToggle lang={lang} />
+      <HeaderLock lang={lang} />
     </div>
   </div>
 </header>
@@ -108,4 +110,91 @@ const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
       gap: var(--space-4);
     }
   }
+
+    /* The header leaves when scrolling down and returns when scrolling up.
+     The script adds data-headroom, so without JavaScript it stays a normal header. */
+  .site-header[data-headroom] {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    transition:
+      transform var(--fade-duration) ease,
+      opacity var(--fade-duration) ease;
+  }
+  .site-header[data-headroom][data-hidden] {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  /* Keyboard focus always brings the header back. */
+  .site-header[data-headroom][data-hidden]:focus-within {
+    transform: none;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header[data-headroom] {
+      transition: none;
+    }
+  }
 </style>
+
+<script>
+  const header = document.querySelector(".site-header");
+
+  if (header) {
+    header.setAttribute("data-headroom", "");
+
+    // How far the page must move before the header reacts (avoids flicker).
+    const threshold = 32;
+    let lastY = Math.max(window.scrollY, 0);
+    let waiting = false;
+
+    // Tells the page how tall the header is, so jumps to a target leave room.
+    function measure() {
+      document.documentElement.style.setProperty(
+        "--header-height",
+        `${header.offsetHeight}px`
+      );
+    }
+    new ResizeObserver(measure).observe(header);
+    measure();
+
+    function update() {
+      const y = Math.max(window.scrollY, 0); // some phones scroll below zero
+      const change = y - lastY;
+
+    // Locked by the visitor: the header always stays in view.
+      if (document.documentElement.dataset.headerLock === "on") {
+        header.removeAttribute("data-hidden");
+        lastY = y;
+        waiting = false;
+        return;
+      }
+
+      if (y <= header.offsetHeight) {
+        // Near the top of the page: the header is always shown.
+        header.removeAttribute("data-hidden");
+        lastY = y;
+      } else if (Math.abs(change) > threshold) {
+        if (change > 0) {
+          header.setAttribute("data-hidden", ""); // scrolling down
+        } else {
+          header.removeAttribute("data-hidden"); // scrolling up
+        }
+        lastY = y;
+      }
+      waiting = false;
+    }
+
+    // One update per screen refresh, however many scroll events there are.
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!waiting) {
+          waiting = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+  }
+</script>

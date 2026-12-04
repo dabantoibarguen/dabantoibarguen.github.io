@@ -11,6 +11,7 @@ import CardStrip from "./CardStrip.astro";
 // project: one entry from the "projects" collection.
 const { lang, project } = Astro.props;
 const { data } = project;
+const galleryMaxWidth = 1200;
 
 // The description is one text; a blank line starts a new paragraph.
 const paragraphs = data.description[lang].split(/\n+/).filter(Boolean);
@@ -54,7 +55,7 @@ const thumb = data.images[0];
           >
             {data.images.map((image) => (
               <li>
-                <Image src={image.src} alt={image.alt[lang]} width={800} />
+                <Image src={image.src} alt={image.alt[lang]} width={Math.min(galleryMaxWidth, image.src.width)} />
               </li>
             ))}
           </CardStrip>
@@ -198,7 +199,7 @@ const thumb = data.images[0];
   }
   .full p {
     max-width: var(--measure);
-    margin: 0;
+    margin-inline: auto;
   }
   details[open] .full {
     animation: fade-in var(--fade-duration) ease;
@@ -217,11 +218,19 @@ const thumb = data.images[0];
     }
   }
 
+/* Images keep their own proportions, never grow beyond their natural size,
+   and sit centered in their slide. */
 .full :global(img) {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: var(--gallery-max-height);
   border-radius: var(--radius);
+}
+.full :global(.strip > li) {
+  align-items: center;
+  justify-content: center;
 }
 
   .link {

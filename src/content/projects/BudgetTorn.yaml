@@ -1,0 +1,50 @@
+# SAMPLE: delete when you add real projects.
+title:
+  en: TC Budget Tracker
+  es: Presupuestos TC
+synopsis:
+  en: Sheet + AppScript budget and income tracker with API key pulls.
+  es: Google Sheets y Appscript para calcular presupuestos e ingresos pasivos vs activos en Torn City.
+description:
+  en: >
+    Limited Torn API Key Required (torn.com). Fetches investments and ROI from stocks and bank, adds them as passive income for a budget tab.
+    Budget allows custom fields for active and passive income. E-can value calculators to include them in daily training within the budget.
+    Hidden tabs with stock payout values (based on market value, pulled with a menu shortcut with the user's API).
+    Shared with faction mates at Warband of the Fallen. Username: FrigginCrab.
+
+    *How AI was used*: First project with AppScripts. Prompted to build the functions and walk me through the menu items,
+    how the API Limited key is used and pulled from a Config sheet, and to plan the required labels on each tab. Personal 
+    project with learning as a goal. 
+  es: >
+    Se requiere una API Key de acceso limitado de Torn (torn.com). Obtiene las inversiones y el ROI del mercado de acciones y del banco. Los añade como ingresos pasivos en una pestaña de presupuesto.
+    El presupuesto permite agregar campos personalizados para ingresos activos y pasivos. Los calculadores de latas de energia permiten incluirlas en el entrenamiento diario y el presupuesto.
+    Pestañas ocultas con los valores de los pagos de las acciones (basados en el valor de mercado), que se obtienen mediante un acceso directo del menú utilizando la API del usuario.
+    Compartido con los miembros de mi facción, Warband of the Fallen.
+    Nombre de usuario: FrigginCrab.
+
+    Cómo se utilizó la IA:
+    Mi primer proyecto con Apps Script. Utilicé la IA para generar las funciones y guiarme paso a paso por las opciones del menú, explicar cómo se utiliza la API Key de acceso limitado y cómo se obtiene desde una hoja llamada Config, además de planificar las etiquetas necesarias en cada pestaña.
+    Un proyecto personal en el que el objetivo principal también fue aprender.
+
+ai: assisted
+tags: [tool, api] # ["automation", "game", "app", "tool", "wip", "academic", "api"];
+from: 2026
+featured: false
+images:
+  - src: ../../assets/BudgetInvest.png
+    alt:
+      en: Investments tab.
+      es: Pestaña de inversiones.
+  - src: ../../assets/BudgetBudget.png
+    alt:
+      en: Budget tab.
+      es: Pestaña de presupuesto.
+
+  - src: ../../assets/BudgetCans.png
+    alt:
+      en: Cans tab.
+      es: Pestaña de latas.
+  - src: ../../assets/BudgetCode.png
+    alt:
+      en: Code overview.
+      es: Resumen de código.

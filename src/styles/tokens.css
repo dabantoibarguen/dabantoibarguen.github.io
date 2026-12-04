@@ -48,13 +48,15 @@
   --content-width: 64rem;
   --radius: 0.5rem;
   --radius-pill: 999px; /* fully rounded chips */
-  --measure: 70ch; /* comfortable line length for paragraphs */
+  --measure: 96%; /* comfortable line length for paragraphs */
   --card-min-width: 16rem; /* smallest width of a card or column before it wraps */
 
   --tap-size: 2.75rem; /* minimum height of a tappable button */
   --panel-height: 70vh; /* height of the CV preview panel */
 
   --text-display: clamp(6rem, 25vw, 14rem); /* the giant 404 */
+  
+  --gallery-max-height: 70vh; /* the tallest a project image can be */
 }
 
 :root[data-theme="light"] {
@@ -72,4 +74,9 @@
     --cards-per-view: 3;
     --featured-per-view: 2;
   }
+}
+
+
+html {
+  scroll-padding-top: var(--header-height, 0px);
 }

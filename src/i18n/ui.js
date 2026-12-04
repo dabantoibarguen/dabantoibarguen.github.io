@@ -32,6 +32,9 @@ export const ui = {
     "home.projects.featured": "Featured Projects",
 
     "proficiency.example": "Translated item",
+    
+    "header.lock": "Keep the header in view",
+
 
     // CV PAGE
     "cv.preview": "Preview",
@@ -50,6 +53,7 @@ export const ui = {
     "tag.tool": "Tool",
     "tag.wip": "WIP",
     "tag.academic": "Academic",
+    "tag.api": "API",
 
     "link.github": "GitHub",
     "link.itch": "itch.io",
@@ -140,6 +144,8 @@ export const ui = {
   
     "proficiency.example": "Elemento traducido",
 
+    "header.lock": "Mantener el encabezado visible",
+    
     // CV PAGE
     "cv.preview": "Vista previa",
     "cv.download": "Descargar",
@@ -157,6 +163,7 @@ export const ui = {
     "tag.tool": "Herramienta",
     "tag.wip": "En desarrollo",
     "tag.academic": "Académico",
+    "tag.api": "API",
 
     "link.github": "GitHub",
     "link.itch": "itch.io",

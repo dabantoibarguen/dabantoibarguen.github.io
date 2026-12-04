@@ -1,0 +1,43 @@
+# SAMPLE: delete or replace this file when you add your real projects.
+# The file name is the project's ID, so name real files after the project,
+# for example my-first-game.yaml.
+
+title:
+  en: Mullu
+  es: Mullu
+
+synopsis:
+  en: Short game for Patrimonio Game Jam 2026. Focused around spondylus, Chimú fishing, and culture.
+  es: Juego para la Patrimonio Game Jam 2026. Centrado en los spondylus, la pesca Chimú y su cultura.
+
+description:
+  en: >
+    Five to seven sentences about the project go here. Leave a blank line
+    to start a new paragraph.
+  es: >
+    Viaja al pasado para descubrir a través de los ojos de Laia y Mitso el fascinante mundo de la pesca Chimú. Cuenta con
+    un sistema de navegación marítima (con corrientes y profundidad), pesca, buceo y un pueblo para prepararse cada día.
+    Actualizaciones en Github e itch.io
+
+ai: none # none or assisted
+tags: [game, wip] # ["automation", "game", "app", "tool", "wip", "academic", "api"];
+from: 2026
+
+link:
+  type: itch # github, itch or website
+  url: https://github.com/dabantoibarguen
+
+featured: true
+images:
+  - src: ../../assets/MulluPoster.png
+    alt:
+      en: Mullu poster.
+      es: Portada de Mullu.
+  - src: ../../assets/Mullunavegar.png
+    alt:
+      en: Mullu navigation.
+      es: Navegación en Mullu.
+  - src: ../../assets/Mullubucear.png
+    alt:
+      en: Mullu buceo.
+      es: Buceo en Mullu.
