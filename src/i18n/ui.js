@@ -22,7 +22,7 @@ export const ui = {
     // HOME PAGE
     "home.headline": "Who am I",
     "home.overview":
-      "Bilingual computer science and mathematics teacher. Double major in CS and Theater, aspiring game developer and fan of fantastic stories.",
+      "Bilingual Computer Science and Mathematics teacher. Double major in CS and Theater, aspiring game developer, D&D and fantasy genre fan.",
     "home.proficiencies": "Proficiencies",
     "home.projects.link": "View all projects",
     "home.teaching.summary": "3 years of High School STEM teaching. Taught Geometry, Alg 2, Precalc and Web Dev. Stage manager, mentored CS students, advised the AI club",
@@ -31,9 +31,20 @@ export const ui = {
 
     "home.projects.featured": "Featured Projects",
 
-    "proficiency.example": "Translated item",
+    "proficiency.span": "Spanish",
+    "proficiency.eng": "English",
+    "proficiency.fr": "French",
+    "proficiency.portu": "Portuguese",
     
-    "header.lock": "Keep the header in view",
+    "header.mode.dynamic": "Header hides while scrolling down",
+    "header.mode.sticky": "Header always in view",
+    "header.mode.static": "Header stays at the top of the page",
+    "header.mode.change": "Press to change",
+
+
+    "header.mode.tip.dynamic": "Header: scroll down to hide",
+    "header.mode.tip.sticky": "Header: always in view",
+    "header.mode.tip.static": "Header: stays at the top",
 
 
     // CV PAGE
@@ -81,7 +92,7 @@ export const ui = {
 
     "teaching.philosophy.title": "Teaching philosophy",
     "teaching.philosophy":
-      "Raise the bar and students will rise up to the challenge. Understanding over memorization, ask 'why' as part of the 'how'. Encourage curiosity, embrace mistakes as part of the process",
+      "Hold high standards, welcome exploration. Understanding over memorization, find the 'why'. Encourage curiosity, embrace mistakes as part of the process.",
     "teaching.filters": "Filter teaching experience",
     "teaching.filter.subjects": "Subjects",
     "teaching.total": "Total",
@@ -106,12 +117,6 @@ export const ui = {
     "notFound.title": "Not found",
   },
 
-
-
-
-
-
-
   // SPANISH
   es: {
     "nav.home": "Inicio",
@@ -133,7 +138,7 @@ export const ui = {
     // HOME PAGE
     "home.headline": "Quién soy",
     "home.overview":
-      "Profesor bilingüe de matemáticas y ciencias de la computación. Título en CS y Teatro, con pasión por el desarrollo de video juegos y el genero de fantasía.",
+      "Profesor bilingüe de matemáticas y ciencias de la computación. Título en CS y Teatro, apasionado por el desarrollo de video juegos y el genero de fantasía.",
     "home.proficiencies": "Competencias",
     "home.projects.link": "Ver todos los proyectos",
     "home.teaching.summary": "Profesor de secundaria en STEM por 3 años (Geometría, Alg 2, Precalculo, Desarrollo Web). Apoyo en obras teatrales, el club de IA y a alumnos de CS.",
@@ -142,9 +147,19 @@ export const ui = {
 
     "home.projects.featured": "Proyectos destacados",
   
-    "proficiency.example": "Elemento traducido",
+    "proficiency.span": "Español",
+    "proficiency.eng": "Inglés",
+    "proficiency.fr": "Francés",
+    "proficiency.portu": "Portugués",
+  
+    "header.mode.dynamic": "El encabezado se oculta al bajar",
+    "header.mode.sticky": "Encabezado siempre visible",
+    "header.mode.static": "Encabezado fijo al inicio de la página",
+    "header.mode.change": "Pulsa para cambiar",
 
-    "header.lock": "Mantener el encabezado visible",
+    "header.mode.tip.dynamic": "Encabezado: oculto al bajar",
+    "header.mode.tip.sticky": "Encabezado: siempre visible",
+    "header.mode.tip.static": "Encabezado: fijo arriba",
     
     // CV PAGE
     "cv.preview": "Vista previa",
@@ -192,7 +207,7 @@ export const ui = {
 
     "teaching.philosophy.title": "Filosofía de enseñanza",
     "teaching.philosophy":
-      "Estandares altos para que los alumnos puedan superarlos. Priorizar la comprensión sobre memorización. Fomentar la curiosidad y aceptar que los errores son parte del proceso",
+      "Estandares altos y oportunidades para explorar. Priorizar la comprensión sobre memorización. Fomentar la curiosidad y aceptar que los errores son parte del proceso.",
     "teaching.filters": "Filtrar experiencia docente",
     "teaching.filter.subjects": "Materias",
     "teaching.total": "Total",

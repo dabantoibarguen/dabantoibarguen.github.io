@@ -91,3 +91,8 @@ img {
     animation: none;
   }
 }
+
+/* In static mode the header scrolls away with the page, so no room is left for it. */
+html[data-header-mode="static"] {
+  scroll-padding-top: 0;
+}

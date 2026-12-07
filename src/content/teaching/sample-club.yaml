@@ -1,17 +1,17 @@
 # SAMPLE: delete or replace when you add real entries.
 title:
-  en: Sample club
-  es: Club de ejemplo
+  en: AI Club
+  es: Club de IA
 type: extracurricular
-subjects: [other]
-from: 2022
-to: 2025
+subjects: [computer-science]
+from: 2023
+to: 2026
 
 synopsis:
-  en: A short sentence about the club.
-  es: Una frase corta sobre el club.
+  en: A space to ask questions and prepare for the upcoming wave.
+  es: Un espacio para hacer preguntas y prepararse para una nueva era.
 description:
   en: >
-    A few sentences about the club go here.
+    At GCDS. Student-led, faculty advised (me). Conversations/meetings are guided by the lead's interests/expertise, influenced by the members' requests, and relevant to current events. Yearly trip to IBM AICS in CT, USA.
   es: >
-    Aquí van unas frases sobre el club.
+    En GCDS. Dirigido por los alumnos, asesorado por mí. Reuniones planeadas por el líder estudiantil, influenciado por su conocimiento e intereses suyo y sus miembros, consciente sobre eventos recientes. Viaje anual al AICS de IBM en CT, EE.UU.
