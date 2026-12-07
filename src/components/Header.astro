@@ -4,7 +4,7 @@ import { navItems } from "../data/nav.js";
 import { getPath, t } from "../i18n/utils.js";
 import LanguageSwitch from "./LanguageSwitch.astro";
 import ThemeToggle from "./ThemeToggle.astro";
-import HeaderLock from "./HeaderLock.astro";
+import HeaderMode from "./HeaderMode.astro";
 
 const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
 ---
@@ -34,7 +34,7 @@ const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
     <div class="lang">
       <LanguageSwitch lang={lang} pageKey={pageKey} disabled={noLanguageSwitch} />
       <ThemeToggle lang={lang} />
-      <HeaderLock lang={lang} />
+      <HeaderMode lang={lang} />
     </div>
   </div>
 </header>
@@ -125,8 +125,9 @@ const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
     transform: translateY(-100%);
     opacity: 0;
   }
-  /* Keyboard focus always brings the header back. */
-  .site-header[data-headroom][data-hidden]:focus-within {
+    /* Keyboard focus always brings the header back. Focus from a mouse click or
+     a tap does not count, so it cannot keep the header stuck in view. */
+  .site-header[data-headroom][data-hidden]:has(:focus-visible) {
     transform: none;
     opacity: 1;
   }
@@ -135,25 +136,33 @@ const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
       transition: none;
     }
   }
+
+  /* Static mode: a normal header that scrolls away with the page. */
+  :global(html[data-header-mode="static"]) .site-header[data-headroom] {
+    position: static;
+  }
 </style>
 
 <script>
   const header = document.querySelector(".site-header");
 
   if (header) {
+    const root = document.documentElement;
     header.setAttribute("data-headroom", "");
 
     // How far the page must move before the header reacts (avoids flicker).
-    const threshold = 32;
+    const threshold = 8;
     let lastY = Math.max(window.scrollY, 0);
     let waiting = false;
 
+    // The current mode: "dynamic", "sticky" or "static" (see HeaderMode.astro).
+    function mode() {
+      return root.dataset.headerMode ?? "dynamic";
+    }
+
     // Tells the page how tall the header is, so jumps to a target leave room.
     function measure() {
-      document.documentElement.style.setProperty(
-        "--header-height",
-        `${header.offsetHeight}px`
-      );
+      root.style.setProperty("--header-height", `${header.offsetHeight}px`);
     }
     new ResizeObserver(measure).observe(header);
     measure();
@@ -162,15 +171,11 @@ const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
       const y = Math.max(window.scrollY, 0); // some phones scroll below zero
       const change = y - lastY;
 
-    // Locked by the visitor: the header always stays in view.
-      if (document.documentElement.dataset.headerLock === "on") {
+      if (mode() !== "dynamic") {
+        // Sticky or static: the header never hides by itself.
         header.removeAttribute("data-hidden");
         lastY = y;
-        waiting = false;
-        return;
-      }
-
-      if (y <= header.offsetHeight) {
+      } else if (y <= header.offsetHeight) {
         // Near the top of the page: the header is always shown.
         header.removeAttribute("data-hidden");
         lastY = y;
@@ -196,5 +201,11 @@ const { lang, pageKey, noLanguageSwitch = false } = Astro.props;
       },
       { passive: true }
     );
+
+    // The visitor changed the mode: show the header and start fresh from here.
+    window.addEventListener("header-mode-change", () => {
+      header.removeAttribute("data-hidden");
+      lastY = Math.max(window.scrollY, 0);
+    });
   }
 </script>

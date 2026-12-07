@@ -1,0 +1,229 @@
+---
+import { t } from "../i18n/utils.js";
+
+const { lang } = Astro.props;
+
+// The three states' full names, read by screen readers.
+const labels = {
+  dynamic: t(lang, "header.mode.dynamic"),
+  sticky: t(lang, "header.mode.sticky"),
+  static: t(lang, "header.mode.static"),
+};
+
+// The short texts shown in the bubble.
+const tips = {
+  dynamic: t(lang, "header.mode.tip.dynamic"),
+  sticky: t(lang, "header.mode.tip.sticky"),
+  static: t(lang, "header.mode.tip.static"),
+};
+
+const change = t(lang, "header.mode.change");
+---
+
+<span class="wrap" data-mode-wrap data-tips={JSON.stringify(tips)}>
+  <!-- Hidden until the script below runs: without JavaScript it cannot work. -->
+  <button
+    type="button"
+    class="mode"
+    hidden
+    data-header-mode-button
+    data-mode="dynamic"
+    data-labels={JSON.stringify(labels)}
+    data-change={change}
+    aria-label={`${labels.dynamic}. ${change}`}
+  >
+    <!-- Dynamic: open lock, open eye. -->
+    <svg class="i-dynamic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3.5" y="11" width="17" height="10.5" rx="2.2"></rect>
+      <path d="M7.5 11V7.5a4.5 4.5 0 0 1 8.4-2.2"></path>
+      <path stroke-width="1.4" d="M7.8 16.25C9 14.2 10.4 13.4 12 13.4C13.6 13.4 15 14.2 16.2 16.25C15 18.3 13.6 19.1 12 19.1C10.4 19.1 9 18.3 7.8 16.25Z"></path>
+      <circle cx="12" cy="16.25" r="1" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <!-- Locked sticky: closed lock, open eye. -->
+    <svg class="i-sticky" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3.5" y="11" width="17" height="10.5" rx="2.2"></rect>
+      <path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"></path>
+      <path stroke-width="1.4" d="M7.8 16.25C9 14.2 10.4 13.4 12 13.4C13.6 13.4 15 14.2 16.2 16.25C15 18.3 13.6 19.1 12 19.1C10.4 19.1 9 18.3 7.8 16.25Z"></path>
+      <circle cx="12" cy="16.25" r="1" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <!-- Locked static: closed lock, closed eye. -->
+    <svg class="i-static" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3.5" y="11" width="17" height="10.5" rx="2.2"></rect>
+      <path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"></path>
+      <path stroke-width="1.4" d="M7.8 15.4C9 17.2 10.4 18 12 18C13.6 18 15 17.2 16.2 15.4"></path>
+      <path stroke-width="1.4" d="M9.3 17.2L8.5 18.6M12 18V19.7M14.7 17.2L15.5 18.6"></path>
+    </svg>
+  </button>
+
+  <!-- A short explanation: shown on hover or keyboard focus, and briefly after
+       a tap on touch screens. Screen readers use the button's own name instead. -->
+  <span class="tip" aria-hidden="true">
+    <span class="tip-state" data-tip-state>{tips.dynamic}</span>
+    <span class="tip-hint">{change}</span>
+  </span>
+</span>
+
+<!-- Tells screen readers about the new state after a press. -->
+<span class="visually-hidden" role="status" data-header-mode-status></span>
+
+<style>
+  .wrap {
+    position: relative;
+    display: inline-flex;
+  }
+  .mode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap-size);
+    height: var(--tap-size);
+    padding: 0;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .mode:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  /* The two locked states use the accent color. */
+  .mode:not([data-mode="dynamic"]) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  /* Only the icon of the current state is shown. */
+  .mode:not([data-mode="dynamic"]) .i-dynamic,
+  .mode:not([data-mode="sticky"]) .i-sticky,
+  .mode:not([data-mode="static"]) .i-static {
+    display: none;
+  }
+
+  /* The bubble: below the button, lined up with its right edge. */
+  .tip {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    width: max-content;
+    max-width: min(16rem, calc(100vw - 2 * var(--space-3)));
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 100ms ease;
+  }
+  /* An invisible bridge over the gap, so the pointer can reach the bubble. */
+  .tip::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--space-2));
+    right: 0;
+    left: 0;
+    height: var(--space-2);
+  }
+  .tip-hint {
+    opacity: 0.75;
+  }
+  .wrap[data-open] .tip {
+    opacity: 1;
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tip {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const storageKey = "portfolio-header-mode";
+  // The order the button cycles through.
+  const modes = ["dynamic", "sticky", "static"];
+  const root = document.documentElement;
+  const wraps = document.querySelectorAll("[data-mode-wrap]");
+  const status = document.querySelector("[data-header-mode-status]");
+  // Touch screens have no hover: there the bubble appears briefly after a tap.
+  const noHover = window.matchMedia("(hover: none)");
+
+  // Sets the mode on the page (the header's own script reads it), updates
+  // the button and its bubble, and tells the header to start fresh from here.
+  function apply(mode, announce) {
+    root.dataset.headerMode = mode;
+    window.dispatchEvent(new CustomEvent("header-mode-change"));
+
+    wraps.forEach((wrap) => {
+      const button = wrap.querySelector("button");
+      const text = JSON.parse(button.dataset.labels)[mode];
+      button.dataset.mode = mode;
+      button.setAttribute("aria-label", `${text}. ${button.dataset.change}`);
+      wrap.querySelector("[data-tip-state]").textContent = JSON.parse(
+        wrap.dataset.tips
+      )[mode];
+      if (announce && status) status.textContent = text;
+    });
+  }
+
+  let saved = "dynamic";
+  try {
+    const value = localStorage.getItem(storageKey);
+    if (modes.includes(value)) saved = value;
+  } catch (error) {}
+  apply(saved, false);
+
+  wraps.forEach((wrap) => {
+    const button = wrap.querySelector("button");
+    let timer;
+
+    const show = () => wrap.setAttribute("data-open", "");
+    const hide = () => {
+      clearTimeout(timer);
+      wrap.removeAttribute("data-open");
+    };
+
+    // Pointer: the bubble follows the hover (the bubble is part of the wrapper,
+    // so moving onto it does not hide it).
+    wrap.addEventListener("mouseenter", () => {
+      if (!noHover.matches) show();
+    });
+    wrap.addEventListener("mouseleave", hide);
+    // Keyboard: shown while the button has keyboard focus.
+    wrap.addEventListener("focusin", (event) => {
+      if (event.target.matches(":focus-visible")) show();
+    });
+    wrap.addEventListener("focusout", hide);
+    // Escape dismisses it.
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") hide();
+    });
+
+    button.addEventListener("click", () => {
+      const current = root.dataset.headerMode ?? "dynamic";
+      const next = modes[(modes.indexOf(current) + 1) % modes.length];
+      apply(next, true);
+      try {
+        if (next === "dynamic") {
+          localStorage.removeItem(storageKey);
+        } else {
+          localStorage.setItem(storageKey, next);
+        }
+      } catch (error) {}
+
+      // On touch screens, show the new state for a moment.
+      if (noHover.matches) {
+        show();
+        clearTimeout(timer);
+        timer = setTimeout(hide, 2500);
+      }
+    });
+    button.hidden = false;
+  });
+</script>

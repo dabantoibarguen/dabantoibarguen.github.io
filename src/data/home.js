@@ -5,11 +5,20 @@
 //   (use it when the item needs a Spanish version).
 // TODO: replace the placeholders with your own.
 export const proficiencies = [
-  "Language 1",
-  "Language 2",
-  "Tool 1",
-  "Tool 2",
-  { key: "proficiency.example" },
+  "Python",
+  "HTML",
+  "CSS",
+  "Javascript",
+  "Java",
+  "Github",
+  "Godot",
+  "VS Code",
+  "Google Suite",
+  "Microsoft 365",
+  { key: "proficiency.span" },
+  { key: "proficiency.eng" },
+  { key: "proficiency.fr" },
+  { key: "proficiency.portu" },
 ];
 
 // The sections previewed in Home's columns, as page keys from routes.js,
